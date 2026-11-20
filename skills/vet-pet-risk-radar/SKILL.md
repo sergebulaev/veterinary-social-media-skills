@@ -85,7 +85,9 @@ this month" and stop. A quiet day is a result, not a reason to invent one.
    Heat Advisory, Extreme (formerly Excessive) Heat Warning or Watch. Cold:
    Extreme Cold Warning or Watch, Cold Weather Advisory, Wind Chill alerts,
    Freeze Warning. NWS often reissues one advisory several times a day: one
-   post per kind per day. Only an alert whose zones include the clinic's.
+   post per kind per day. Only an alert whose zones include the clinic's. Read
+   the newest update: if it says the alert expired or "the threat has ended",
+   there is nothing to post; say so.
 4. **Season.** The month's row in `../../references/seasonal-risks.json` for
    `parasite_region` (plus `theme_<region>` when present). Once a month,
    ideally in the first week; skip if `ideas.md` shows it `used` this month.
