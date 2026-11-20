@@ -1,0 +1,34 @@
+{
+  "name": "veterinary-social-media-skills",
+  "description": "3 skills for veterinarians and veterinary clinics in Claude and Codex: a monthly social media content calendar, a post writer with a consent, no-diagnosis, no-dosing and no-cure-claim check, and the Pet Risk Radar that turns an FDA pet food or animal drug recall, an NWS heat or cold alert for your area and the month's parasite risk into same-day posts with a checklist card. Business memory, drafts in Publora, an autopilot that drafts while you see patients.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Serge Bulaev",
+    "url": "https://github.com/sergebulaev"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/sergebulaev/veterinary-social-media-skills",
+  "keywords": [
+    "veterinary",
+    "veterinarian",
+    "vet-clinic",
+    "animal-hospital",
+    "veterinary-marketing",
+    "social-media",
+    "content-calendar",
+    "pet-food-recall",
+    "fda",
+    "pet-health",
+    "claude-skills",
+    "codex-skills",
+    "agent-skills"
+  ],
+  "userConfig": {
+    "memory_dir": {
+      "type": "directory",
+      "title": "Business memory folder",
+      "description": "Folder for veterinary-memory (profile, voice, rules, facts). Leave empty to use ./veterinary-memory in the working folder.",
+      "required": false
+    }
+  }
+}

@@ -1,0 +1,156 @@
+# Veterinary Social Media Skills for Claude and Codex
+
+<p align="center">
+  <img src="https://img.shields.io/github/v/release/sergebulaev/veterinary-social-media-skills?color=0E7490&label=release" alt="Latest release">
+  <img src="https://img.shields.io/badge/Claude_Code-Compatible-D97757?logo=anthropic&logoColor=white" alt="Claude Code Compatible">
+  <img src="https://img.shields.io/badge/Codex-Compatible-111827" alt="Codex Compatible">
+  <img src="https://img.shields.io/badge/Claude-Skills-8A63D2" alt="Claude Skills">
+  <img src="https://img.shields.io/badge/License-MIT-22C55E.svg" alt="MIT License">
+  <img src="https://img.shields.io/badge/PRs-welcome-F59E0B.svg" alt="PRs Welcome">
+</p>
+
+**Claude skills for veterinary social media.** Three skills for
+veterinarians and veterinary clinics: a **monthly content calendar**, a
+**post writer that checks owner consent, no diagnosis, no dosing and no
+cure claims**, and the **Pet Risk Radar**: every day it checks the FDA
+recalls feed for pet food and animal drug recalls, the National Weather
+Service for a heat or cold alert in your area, and this month's parasite
+and seasonal risks, then drafts same-day posts. A recall post quotes the
+FDA notice exactly and links it; a heat post tells owners how to walk
+their dogs today. Posts land as drafts in
+[Publora](https://publora.com/?utm_source=veterinary-social-media-skills&utm_medium=skill&utm_content=readme)
+for Facebook, Instagram, TikTok, Threads, X and more. Veterinary social
+media post ideas included: 100+ of them.
+
+
+## What you can do
+
+- "Run the pet risk radar for today" -> a new FDA pet food recall quoted
+  word for word with its link, a heat advisory post for your NWS zone, the
+  month's parasite reminder, checklist cards, drafts in Publora.
+- "Check this post: Our new treatment cures arthritis in dogs, guaranteed!"
+  -> FAIL: a cure claim and a guarantee; the fix says what the treatment
+  can do for comfort and mobility, and invites a visit.
+- "Reply to this comment with a photo of a rash" -> no diagnosis from a
+  photo: the reply invites the owner to book an exam or call their vet.
+- "Plan February" -> Pet Dental Health Month, a dental checklist card,
+  patient stories with consent, recall and weather slots.
+
+
+## The 3 skills
+
+| Skill | What it does | Say |
+|---|---|---|
+| `vet-content-planner` | First run: a short interview about your veterinary clinic (saved as memory). Then a month plan: dated hooks, data posts, evergreen ideas, network and format per post | "Plan my clinic's posts for next month" |
+| `vet-post-writer` | A post per network in your voice, the owner consent, no-diagnosis and claims check with every fix shown, a data card or your photo, a draft in Publora | "Write a post about dental cleanings for Pet Dental Health Month" |
+| `vet-pet-risk-radar` | **Pet Risk Radar.** Every day it checks the FDA recalls feed for pet food and animal drug recalls, the National Weather Service for a heat or cold alert in your area, and this month's parasite and seasonal risks, and drafts same-day posts: a recall post that quotes the FDA notice exactly and links it, a heat walk post, a parasite reminder, each with a checklist card. | "Run the pet risk radar for today" |
+
+## Start in Claude Desktop (no coding)
+
+1. Make a folder for your veterinary clinic's social media, for example `Social`.
+2. In Claude Desktop open **Customize**, **Plugins**, **Add**, **Add
+   marketplace**, **Add from a repository**, paste
+   `sergebulaev/veterinary-social-media-skills` and install the plugin.
+3. Optional: connect the **Publora** connector (drafts and scheduling) and
+   the **Pixfaro** connector (data cards) under Customize, Connectors.
+4. Start a session in your `Social` folder and say: **"Plan my clinic's posts for next month"**.
+
+## Other ways to install
+
+**Claude Code**
+
+```
+/plugin marketplace add sergebulaev/veterinary-social-media-skills
+/plugin install veterinary-social-media-skills@veterinary-social-media-skills
+```
+
+**Codex CLI**
+
+```bash
+codex plugin marketplace add sergebulaev/veterinary-social-media-skills
+codex plugin add veterinary-social-media-skills@veterinary-social-media-skills
+```
+
+**claude.ai (web)**: Customize, Plugins, Add marketplace,
+`sergebulaev/veterinary-social-media-skills`.
+
+**Any agent that reads SKILL.md (OpenClaw and others)**
+
+```bash
+npx skills add sergebulaev/veterinary-social-media-skills
+```
+
+## What it needs
+
+| You have | What works |
+|---|---|
+| Nothing but Claude or Codex | memory, monthly plans, posts with the compliance check, the signature skill with data you paste; you copy the final text |
+| A Publora account ([free Starter plan](https://publora.com/pricing?utm_source=veterinary-social-media-skills&utm_medium=skill&utm_content=readme): 3 accounts, 15 posts a month; Pro for more) | drafts land in Publora with the picture attached; scheduling after your yes; the autopilot |
+| Optional: a Pixfaro key or connector ($1 free credit) | data cards for posts (about $0.02 each) |
+| Optional: an Anthropic API key | the autopilot writes with Claude instead of templates |
+
+Publora plans on [publora.com/pricing](https://publora.com/pricing?utm_source=veterinary-social-media-skills&utm_medium=skill&utm_content=readme) (read
+2026-11-19): Starter free forever (3 social accounts, 15 posts a month, 3
+scheduled at a time up to 7 days ahead, all networks except X); Pro from $5.99
+per account a month.
+
+## Rules it checks
+
+- Owner consent for patient photos and stories, kept in a ledger; no owner surname, address or microchip.
+- No diagnosis or prescribing advice for pets you have not examined (VCPR); "call your vet" framing.
+- No drug dosing in posts; no cure, guarantee or "100% safe" claims (FTC Act §5).
+- Recall posts quote the FDA notice exactly, link it, and name no brand it does not name.
+- Graphic surgery and wound images flagged; FTC reviews and endorsements rules for testimonials.
+- HIPAA does not apply to veterinary records; state confidentiality rules do.
+
+
+The rules are the bundle's reading of public sources, each with its source
+and the date it was checked (`references/compliance.md`, verified
+2026-11-19, reviewed quarterly). **Not legal advice; you are responsible
+for your posts.**
+
+## Autopilot: posts while you work
+
+`.github/workflows/autopilot.yml` watches the FDA recalls feed (pet food and animal drugs), NWS alerts for your zone and the monthly parasite table on a schedule
+and leaves **drafts** in Publora, never live posts. Fork, add
+`autopilot/config.json` and the `PUBLORA_API_KEY` secret, done. Details:
+`references/autopilot.md`. No model key? It writes from templates (`--no-llm`).
+
+## Memory
+
+Your business lives in `./veterinary-memory/` in your working folder:
+profile (city, ZIPs, state, the advice line for health posts, NWS zone, parasite region), voice, rules, facts,
+ideas, lessons, and `consent.md`, the owner consent ledger for patient photos and stories. Plain markdown. Keep it private.
+
+## Where the ideas come from
+
+- **FDA Recalls, Market Withdrawals and Safety Alerts RSS**, filtered for pet food and animal drugs (the radar, automatic).
+- **National Weather Service alerts** for your forecast zone: heat and cold (the radar, automatic).
+- **The monthly parasite and seasonal table** in this bundle, plus the CAPC parasite maps you check by hand.
+- AVMA observances (Pet Dental Health Month in February), July 4 lost pets, holiday toxic foods.
+- Your own: patients with owner consent, staff pets, rescue partners, new equipment.
+
+
+Full list with URLs, schedules and the manual fallback: `references/sources.md`.
+100+ post ideas: `references/post-ideas.md`. Year calendar: `references/calendar.md`.
+Monthly parasite and seasonal reminders by region: `references/seasonal-risks.json`.
+
+<details>
+<summary>For developers</summary>
+
+- Runtime is Python standard library only. `lib/` holds the compliance lint
+  (`lib/compliance.py` + `references/compliance-rules.json`), the number check
+  (`lib/provenance.py`), feed parsers (`lib/feeds/`), Publora and Pixfaro
+  clients, memory helpers.
+- `python3 scripts/check_post.py post.txt --memory ./veterinary-memory --source data.json --fix`
+- `python3 scripts/check_recall.py post.txt --feed fda-recalls.xml --link <FDA notice URL>` (names the notice does not contain)
+- `python3 -m unittest discover -s tests` (offline), `python3 evals/run_evals.py --list`
+  (behaviour evals against a fake Publora, needs the `claude` CLI).
+- Part of a family of vertical social media skill bundles sharing one core;
+  shared files are listed in `.vertical-core.json`.
+
+</details>
+
+---
+
+Built by Serge Bulaev, founder of Publora. MIT License.

@@ -1,0 +1,20 @@
+{
+  "name": "veterinary-social-media-skills",
+  "interface": {
+    "displayName": "Veterinary Social Media Skills"
+  },
+  "plugins": [
+    {
+      "name": "veterinary-social-media-skills",
+      "source": {
+        "source": "local",
+        "path": "./.codex-marketplace/veterinary-social-media-skills"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
