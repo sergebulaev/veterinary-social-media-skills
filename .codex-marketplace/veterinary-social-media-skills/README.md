@@ -153,4 +153,6 @@ Monthly parasite and seasonal reminders by region: `references/seasonal-risks.js
 
 ---
 
-Built by Serge Bulaev, founder of Publora. MIT License.
+MIT License.
+
+Built by Serge Bulaev, founder of Publora.

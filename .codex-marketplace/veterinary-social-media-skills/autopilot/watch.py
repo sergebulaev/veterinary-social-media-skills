@@ -142,7 +142,9 @@ def main() -> int:
     voice = (ROOT / config["voice_file"]).read_text(encoding="utf-8") if config.get("voice_file") else ""
 
     try:
-        events = trigger.events(config, fixtures=args.fixtures, today=today)
+        # The trigger gets a date only when one was forced (tests); otherwise it
+        # decides "today" itself (report days, local time zones differ by source).
+        events = trigger.events(config, fixtures=args.fixtures, today=args.today or "")
     except Exception as exc:  # a dead feed must not look like a quiet day
         summary(f"Source check failed: {exc}. Nothing drafted. Use the manual path in references/sources.md.")
         return 3
