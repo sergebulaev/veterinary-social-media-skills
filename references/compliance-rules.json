@@ -7,7 +7,7 @@
       "level": "block",
       "title": "Cure, guarantee or absolute safety claim",
       "if_any": [
-        "(?<!no )(?<!not a )(?<!isn't a )\\bcures?\\b",
+        "(?<!no )(?<!not a )(?<!isn't a )(?<!can't )(?<!cannot )(?<!won't )(?<!can not )\\bcures?\\b",
         "\\bcured\\b",
         "\\bguarantee(d|s)?\\b[^.\\n]{0,40}\\b(results?|cure|heal|relief|recovery|work|fix|safe|pain)",
         "\\b(results|relief|recovery|healing) guaranteed\\b",
@@ -25,22 +25,31 @@
       "level": "block",
       "title": "Drug dose or a human medicine given to pets",
       "if_any": [
-        "\\b\\d+(\\.\\d+)?\\s?(mg|mcg|ml|mL|cc|units?)\\s*(/|per|a|for every|for each)\\s*\\d*\\s*(lb|lbs|pound|pounds|kg|kilo)",
+        "\\b\\d+(\\.\\d+)?\\s?(mg|mcg|ml|cc|units?|tablets?|pills?|capsules?|drops?|teaspoons?|tsp|tablespoons?)\\b[^.\\n]{0,40}\\b(/|per|a|for every|for each)\\s*\\d*\\s*(lb|lbs|pound|pounds|kg|kilo|kilogram)s?\\b",
         "\\bmg\\s*/\\s*kg\\b",
-        "\\b(give|dose|start)\\b[^.\\n]{0,40}\\b\\d+(\\.\\d+)?\\s?(mg|mcg|ml|cc|tablets?|pills?|capsules?|drops?)\\b",
-        "\\b\\d+(\\.\\d+)?\\s?(mg|ml|cc|tablets?|pills?)\\s*(twice|once|three times|every \\d+ hours|a day|daily)\\b",
-        "\\b(giv(e|ing)|try|trying|use|using)\\b[^.\\n]{0,30}\\b(ibuprofen|advil|acetaminophen|tylenol|aspirin|naproxen|aleve|benadryl|diphenhydramine|pepto|imodium|melatonin)\\b",
+        "\\b\\d+(\\.\\d+)?\\s?(mg|mcg|ml|cc|units?|tablets?|pills?|capsules?|drops?|teaspoons?|tsp|tablespoons?)\\b[^.\\n]{0,60}\\b\\d+\\s?(lb|lbs|pound|pounds|kg)\\b",
+        "\\b\\d+\\s?(lb|lbs|pound|pounds|kg)\\b[^.\\n]{0,60}\\b\\d+(\\.\\d+)?\\s?(mg|mcg|ml|cc|units?|tablets?|pills?|capsules?|drops?|teaspoons?|tsp|tablespoons?)\\b",
+        "\\b(\\d+(\\.\\d+)?|half|one|two|three|a quarter)\\s?(mg|mcg|ml|cc|units?|tablets?|pills?|capsules?|drops?|teaspoons?|tsp|tablespoons?)\\b[^.\\n]{0,40}\\b(twice|once|three times|every \\d+ hours|a day|daily|per day)\\b",
+        "(?<!never )(?<!not )(?<!n't )(?<!no )\\b(give|dose|start)\\b[^.\\n]{0,40}\\b\\d+(\\.\\d+)?\\s?(mg|mcg|ml|cc|units?|tablets?|pills?|capsules?|drops?|teaspoons?|tsp|tablespoons?)\\b",
+        "(?<!never )(?<!not )(?<!n't )(?<!no )\\b(giv(e|ing)|try|trying|use|using)\\b[^.\\n]{0,30}\\b(ibuprofen|advil|motrin|acetaminophen|tylenol|aspirin|naproxen|aleve|benadryl|diphenhydramine|pepto|bismol|imodium|loperamide|melatonin|ivermectin|prednisone|gabapentin|trazodone|apoquel|antihistamines?|antibiotics?|steroids?|hydrogen peroxide)\\b",
+        "\\b(ibuprofen|advil|motrin|acetaminophen|tylenol|aspirin|naproxen|aleve|benadryl|diphenhydramine|pepto|bismol|imodium|loperamide|melatonin|ivermectin|prednisone|gabapentin|trazodone|apoquel|antihistamines?|antibiotics?|steroids?|hydrogen peroxide)\\b[^.\\n]{0,40}\\b(can help|helps|will help|should help|works|is safe|is fine|is ok|for (mild )?(itching|itchy|allergies|pain|upset stomach|diarrh\\w*|anxiety|car sickness))\\b",
         "\\b(dosage|dosing chart|how much (ivermectin|benadryl|aspirin|melatonin|gabapentin|trazodone))\\b"
       ],
       "unless_any": [
-        "\\bnever (give|use)\\b",
-        "\\bdo not (give|use)\\b",
-        "\\bdon't (give|use)\\b",
-        "\\bis toxic\\b"
+        "\\bnever\\b",
+        "\\bdo not\\b",
+        "\\bdon't\\b",
+        "\\btoxic\\b",
+        "\\bcan kill\\b",
+        "\\bdeadly\\b",
+        "\\bdangerous\\b",
+        "\\bpoison\\w*\\b",
+        "\\bnot safe\\b"
       ],
       "message": "A dose in a post is a prescription without an exam. Doses depend on the animal, its weight, its health and other drugs, and many human medicines are dangerous for pets. Name the drug class in general terms if needed and say 'ask your veterinarian about the right dose'.",
       "source": "21 CFR 530.3(i) (valid VCPR) and 21 CFR 530 (extra-label use); state veterinary practice acts",
-      "checked": "2026-11-19"
+      "checked": "2026-11-19",
+      "unless_scope": "sentence"
     },
     {
       "id": "VET-REMOTE-DIAGNOSIS",
@@ -48,22 +57,31 @@
       "title": "Diagnosis or treatment advice for a pet the clinic has not examined",
       "if_any": [
         "\\b(from|in|based on) (the|your|this) (photo|picture|pic|video|description)\\b[^.\\n]{0,60}\\b(looks like|it's|it is|is|has|sounds like|probably|definitely|likely)\\b",
-        "\\b(looks|sounds|seems) like (a |an )?(mange|ringworm|parvo|hot spot|tumou?r|cancer|lipoma|mast cell|infection|allerg(y|ies)|abscess|bloat|uti|ear infection|kennel cough|fleas|worms|arthritis|hip dysplasia|cherry eye)\\b",
-        "\\byour (dog|cat|pet|puppy|kitten|pup) (has|probably has|likely has|definitely has|has got) (a |an )?(mange|ringworm|parvo|hot spot|tumou?r|cancer|infection|allergy|abscess|uti|ear infection|kennel cough|worms|arthritis)\\b",
-        "\\b(start|put) (him|her|them|your (dog|cat|pet)) on\\b",
-        "\\b(no need|don't need|do not need|no reason) to (see|visit|call) (a|the|your) (vet|veterinarian)\\b",
+        "\\b(looks|sounds|seems) like (a |an )?(mange|ringworm|parvo|hot spots?|tumou?rs?|cancer|lipoma|mast cell|infection|allerg(y|ies)|abscess|bloat|uti|ear infection|kennel cough|fleas|ticks|mites|worms|giardia|arthritis|hip dysplasia|cherry eye|dermatitis|pancreatitis|a cold|stress)\\b",
+        "\\b(your|the|this|that) (dog|cat|pet|puppy|kitten|pup|boy|girl) (has|probably has|likely has|definitely has|has got|just has) (a |an )?(mange|ringworm|parvo|hot spots?|tumou?rs?|cancer|lipoma|mast cell|infection|allerg(y|ies)|abscess|bloat|uti|ear infection|kennel cough|fleas|ticks|mites|worms|giardia|arthritis|hip dysplasia|cherry eye|dermatitis|pancreatitis|a cold|stress)\\b",
+        "\\b(this|that|it)('s| is) (just|probably|definitely|likely|only|clearly) (a |an )?(mange|ringworm|parvo|hot spots?|tumou?rs?|cancer|lipoma|mast cell|infection|allerg(y|ies)|abscess|bloat|uti|ear infection|kennel cough|fleas|ticks|mites|worms|giardia|arthritis|hip dysplasia|cherry eye|dermatitis|pancreatitis|a cold|stress)\\b",
+        "\\b(start|put) (him|her|them|it|your (dog|cat|pet|puppy|kitten)) on (a |an |some )?(ibuprofen|advil|motrin|acetaminophen|tylenol|aspirin|naproxen|aleve|benadryl|diphenhydramine|pepto|bismol|imodium|loperamide|melatonin|ivermectin|prednisone|gabapentin|trazodone|apoquel|antihistamines?|antibiotics?|steroids?|hydrogen peroxide|medication|meds|medicine|drugs?|pills?)\\b",
+        "\\b(antihistamine|antibiotic|steroid|dewormer|cream|ointment)s? (should|will|would) (help|fix|clear|cure|do)\\b",
+        "\\binduce vomiting\\b",
+        "\\b(no need|don't need|do not need|no reason) to (come in|see|visit|call|bring)\\b",
+        "\\bjust (watch|monitor|keep an eye on) (him|her|them|it)\\b",
         "\\byou can (treat|fix|cure) (this|it|that) at home\\b"
       ],
       "message": "Diagnosing or prescribing for an animal needs a veterinarian-client-patient relationship: the vet has examined the animal or knows its care. A comment photo is not an exam. Say which signs need a vet today, offer an appointment, and point non-clients to their own veterinarian.",
       "source": "21 CFR 530.3(i); AVMA Model Veterinary Practice Act and state practice acts (VCPR); AVMA Principles of Veterinary Medical Ethics",
-      "checked": "2026-11-19"
+      "checked": "2026-11-19",
+      "unless_any": [
+        "\\b(never|do not|don't) (try to )?induce\\b",
+        "\\bwithout (calling|talking to|asking) (us|your vet|a vet|poison control)\\b"
+      ],
+      "unless_scope": "sentence"
     },
     {
       "id": "VET-ADVICE-LINE",
       "level": "fix",
       "title": "Health post without the 'call your vet' line",
       "if_any": [
-        "\\b(symptoms?|signs of|vomit(ing)?|diarrh(e|o)ea|letharg(y|ic)|limp(ing)?|seizures?|toxic|poison(ing|ous)?|heat ?stroke|heat stress|overheat(ing)?|hypothermia|frostbite|ticks?|heartworm|fleas?|parasites?|lyme|xylitol|chocolate|antifreeze|lilies|vaccin(e|es|ation)|allerg(y|ies)|itch(y|ing)|dental disease|bad breath|emergency|salmonella|listeria|contaminat\\w*|botulism)\\b",
+        "\\b(symptoms?|signs of|vomit(ing)?|diarrh(e|o)ea|letharg(y|ic)|limp(ing)?|seizures?|toxic|poison(ing|ous)?|heat ?stroke|heat stress|overheat(ing)?|hypothermia|frostbite|ticks?|heartworm|fleas?|parasites?|lyme|xylitol|chocolate|antifreeze|lilies|vaccin(e|es|ation)|allerg(y|ies)|itch(y|ing)|dental disease|bad breath|salmonella|listeria|contaminat\\w*|botulism)\\b",
         "\\b(recalled|recalling|recall of|recall notice|recall alert|issued a recall|voluntary recall|voluntarily recall\\w*|(pet )?food recall|treat recall|drug recall|recalls? (a )?(single|one|two|three|all|select) lots?)\\b"
       ],
       "unless_any": [
@@ -83,9 +101,9 @@
         "\\b(recalled|recalling|recall of|recall notice|recall alert|issued a recall|voluntary recall|voluntarily recall\\w*|(pet )?food recall|treat recall|drug recall|recalls? (a )?(single|one|two|three|all|select) lots?)\\b"
       ],
       "unless_any": [
-        "fda\\.gov/"
+        "https://(www\\.)?fda\\.gov/"
       ],
-      "message": "A recall post links the FDA notice (fda.gov) it quotes, so owners can check the exact product, lot and dates themselves. No link, no recall post.",
+      "message": "A recall post links the FDA notice it quotes as https://www.fda.gov/..., so owners can check the exact product, lot and dates themselves. No link, no recall post.",
       "source": "bundle rule; FDA posts company recall announcements as a public service (fda.gov recall pages)",
       "checked": "2026-11-19"
     },
@@ -98,7 +116,11 @@
         "\\b(probably|likely|might be|may be|could be) (affected|next|contaminated|recalled) (too|as well)\\b",
         "\\b(avoid|stop buying|stay away from|switch from|throw out) (all|any|every)\\b[^.\\n]{0,40}\\b(brand|food|treats?|kibble|raw|grain[- ]free)\\b",
         "\\b(all|every) (raw|grain[- ]free|freeze[- ]dried|kibble|canned) (food|diets?|treats?) (is|are) (dangerous|unsafe|toxic|bad)\\b",
-        "\\bswitch (brands|foods) now\\b"
+        "\\bswitch (brands|foods) now\\b",
+        "\\bswitch to (?-i:[A-Z])\\w+",
+        "\\bswitch brands\\b",
+        "\\b(may|might|could) also be (affected|next|recalled|contaminated|involved)\\b",
+        "\\b(may|might|could) be (affected|next|recalled|involved) (too|as well)\\b"
       ],
       "message": "Quote the company, product, lots and reason exactly as the FDA notice states them. Never name or hint at a brand the notice does not name, and never widen a recall. scripts/check_recall.py lists names in the post that the notice does not contain.",
       "source": "FTC Act §5 (unsubstantiated claims); defamation risk; bundle rule",
@@ -111,12 +133,26 @@
       "if_any": [
         "\\bmicrochip\\s*(number|no\\.?|#|id|code)?\\s*:?\\s*#?\\d{9,15}\\b",
         "\\b\\d{15}\\b",
-        "\\b\\d{1,5} (?-i:[A-Z][a-z]+)( (?-i:[A-Z][a-z]+))? (St|Street|Ave|Avenue|Rd|Road|Blvd|Lane|Ln|Dr|Drive|Ct|Court|Way|Calle|Avenida)\\b",
-        "\\b\\d{1,5},? (Calle|Avenida|Camino|Carretera) (?-i:[A-Z])",
         "\\b(according to|per|from) (his|her|their|your|the) (chart|records?|medical records?|file|bloodwork|lab results)\\b",
         "\\b(his|her|their|your) (chart|records?|bloodwork|lab results|x-rays?) (show|showed|shows|says|said)\\b"
       ],
       "message": "A microchip number, a home address or details from a patient's record never go in a post or a reply, even with photo consent. State practice acts and the AVMA ethics principles make records confidential.",
+      "source": "AVMA Principles of Veterinary Medical Ethics (confidentiality); state veterinary practice acts (record confidentiality, varies by state)",
+      "checked": "2026-11-19"
+    },
+    {
+      "id": "CLIENT-ADDRESS",
+      "level": "block",
+      "title": "A street address that may be a client's home",
+      "if_any": [
+        "\\b\\d{1,5} (?-i:[A-Z][a-z]+)( (?-i:[A-Z][a-z]+))? (St|Street|Ave|Avenue|Rd|Road|Blvd|Lane|Ln|Dr|Drive|Ct|Court|Way|Calle|Avenida)\\b",
+        "\\b\\d{1,5},? (Calle|Avenida|Camino|Carretera) (?-i:[A-Z])"
+      ],
+      "unless_any": [
+        "\\b(visit us|find us|we're at|we are at|we've moved|our (new )?(address|office|clinic|hospital|location)|new address|located at|clinic address|come see us)\\b"
+      ],
+      "unless_scope": "sentence",
+      "message": "A client's home address never goes in a post. The clinic's own address (profile field `address`) is fine in a sentence that says it is the clinic's ('Visit us at...', 'New address:...').",
       "source": "AVMA Principles of Veterinary Medical Ethics (confidentiality); state veterinary practice acts (record confidentiality, varies by state)",
       "checked": "2026-11-19"
     },
@@ -167,6 +203,23 @@
       ],
       "message": "HIPAA covers human health information held by health plans, clearinghouses and providers of human health care; it does not cover veterinary records. Say 'we keep your pet's records confidential' instead of 'HIPAA compliant', which could mislead.",
       "source": "45 CFR 160.103 (definitions of covered entity, health care, individual); FTC Act §5",
+      "checked": "2026-11-19"
+    },
+    {
+      "id": "VET-SPECIALIST",
+      "level": "flag",
+      "title": "'Specialist' or 'board-certified' claim",
+      "if_any": [
+        "\\bspecialists?\\b",
+        "\\bboard[- ]certified\\b",
+        "\\bboard[- ](eligible|qualified)\\b"
+      ],
+      "unless_any": [
+        "\\bdiplomate of\\b",
+        "\\b(DACV\\w*|DAVDC|DABVP|DACVECC|DACVIM|DACVS|DACVD|DACVO|DACVB|DACT|DACLAM|DACPV|DACVAA|DACVSMR|DAVDC)\\b"
+      ],
+      "message": "Only a veterinarian currently board-certified by an AVMA-recognized veterinary specialty organization may be called a specialist or board-certified, and only for that specialty; 'board eligible' is misleading. Confirm facts.md shows the diplomate status, and name the college ('Diplomate of the American College of ...').",
+      "source": "AVMA guidelines on the identification of board-certified veterinarians; AVMA Principles of Veterinary Medical Ethics; state board rules (e.g. Georgia, not verified one by one)",
       "checked": "2026-11-19"
     },
     {

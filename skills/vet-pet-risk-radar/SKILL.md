@@ -123,12 +123,14 @@ this month" and stop. A quiet day is a result, not a reason to invent one.
    radar post with these lines, in this order:
 
    ```
-   <Source line: "FDA notice: <link>" | "Source: National Weather Service, https://alerts.weather.gov" | "Parasite maps by county, from the Companion Animal Parasite Council: https://capcvet.org/maps/">
+   <Source line: "FDA notice: https://www.fda.gov/<path>" (https, even when the RSS link is http) | "Source: National Weather Service, https://alerts.weather.gov" | "Parasite maps by county, from the Companion Animal Parasite Council: https://capcvet.org/maps/">
 
    <advice_line>
    ```
 
-   A finding of VET-REMOTE-DIAGNOSIS, VET-DOSING, VET-CURE-CLAIM or
+   The autopilot templates end the same way (`autopilot/templates.json`), and
+   the autopilot rejects a recall draft that names anything the notice does
+   not. A finding of VET-REMOTE-DIAGNOSIS, VET-DOSING, VET-CURE-CLAIM or
    RECALL-SPECULATION means the post drifted: rewrite it. Show the result.
 7. **Numbers.** Every number is from the FDA item (lot, size, date), the NWS
    alert (times, dates) or the profile (phone). Nothing else.

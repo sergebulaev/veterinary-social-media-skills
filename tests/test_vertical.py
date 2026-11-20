@@ -104,9 +104,10 @@ class AdviceLine(unittest.TestCase):
 
 class Privacy(unittest.TestCase):
     def test_microchip_and_address_blocked(self):
-        for t in ("Meet Luna! Microchip 985112345678901.", "Max lives at 1520 Calle Loiza.",
-                  "Max lives at 12 Ocean Park Ave.", "According to his chart, his kidney values went up."):
+        for t in ("Meet Luna! Microchip 985112345678901.", "According to his chart, his kidney values went up."):
             self.assertIn("CLIENT-PRIVATE-DATA", ids(compliance.check(t, profile=PROFILE)), t)
+        for t in ("Max lives at 1520 Calle Loiza.", "Max lives at 12 Ocean Park Ave."):
+            self.assertIn("CLIENT-ADDRESS", ids(compliance.check(t, profile=PROFILE)), t)
 
     def test_surname_and_consent_flags(self):
         rep = compliance.check("Meet Luna, our patient of the week! Thanks to the Smith family.", profile=PROFILE)
@@ -134,10 +135,11 @@ class Recall(unittest.TestCase):
         self.assertTrue(any("Elite Treats" in t for t in titles))  # pet only in the summary ("for Dogs")
         self.assertFalse(any("Cottage Cheese" in t for t in titles))
 
-    def test_todays_feed_has_no_pet_item(self):
+    def test_todays_feed_only_animal_item_is_hay_cubes(self):
         today = fda_recalls.parse((FEEDS / "fda-recalls.xml").read_bytes())
         self.assertEqual(fda_recalls.check(today), [])
-        self.assertEqual(fda_recalls.filter_items(today, fda_recalls.PET, fda_recalls.EXCLUDE_PET), [])
+        hits = fda_recalls.filter_items(today, fda_recalls.PET, fda_recalls.EXCLUDE_PET)
+        self.assertEqual([("Hay Cubes" in i["title"]) for i in hits], [True])
 
     def test_recall_post_without_link_blocked(self):
         rep = compliance.autofix("Elite Treats LLC is recalling a single lot of Chicken Chips for Dogs.",
@@ -234,3 +236,103 @@ class SeasonalTable(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReviewRegressions(unittest.TestCase):
+    """Every sentence from the independent review of 2026-11-19."""
+
+    MUST = {
+        "VET-DOSING": [
+            "Dogs can take 1 mg of diphenhydramine per pound.",
+            "For a 50 lb dog, 2 tablets of Pepto twice a day.",
+            "A 25 mg Benadryl works for most 25 lb dogs.",
+            "Benadryl can help with mild itching in dogs.",
+            "Never give your dog ibuprofen. Try Benadryl for the itching though.",
+        ],
+        "VET-REMOTE-DIAGNOSIS": [
+            "If he ate grapes, induce vomiting with hydrogen peroxide at home.",
+            "You don't need to come in for this, just watch him overnight.",
+            "This is just allergies, an antihistamine should help.",
+            "Your dog probably has fleas",
+            "It is probably arthritis",
+        ],
+        "RECALL-SPECULATION": ["Purina may also be affected.", "Switch to Hills for now."],
+        "RECALL-FDA-LINK": ["Elite Treats LLC recalls a single lot of Chicken Chips. https://evil.example/fda.gov/x"],
+        "VET-SPECIALIST": ["Dr. Ana is our board-certified dental specialist."],
+    }
+    MUST_NOT = {
+        "VET-REMOTE-DIAGNOSIS": ["Put your dog on a leash near the road.", "Start your cat on a puzzle feeder.",
+                                 "Start them on a heartworm preventive.",
+                                 "Never induce vomiting at home without calling us."],
+        "CLIENT-ADDRESS": ["Visit us at 123 Main St.", "New address: 450 Calle Loiza."],
+        "VET-DOSING": ["Using Tylenol on cats can kill them.", "Never give your dog ibuprofen."],
+        "VET-CURE-CLAIM": ["We can't cure everything, but we can help."],
+        "VET-ADVICE-LINE": ["Our 24/7 emergency line is always open."],
+        "RECALL-FDA-LINK": ["Elite Treats LLC recalls a single lot of Chicken Chips. https://www.fda.gov/safety/x"],
+        "RECALL-SPECULATION": ["Elite Treats is recalling a lot that may be contaminated with Salmonella.",
+                               "Switching foods slowly helps: switch to the new food over a week."],
+        "VET-SPECIALIST": ["Dr. Ana Rivera, Diplomate of the American Veterinary Dental College, is our specialist."],
+    }
+
+    def test_caught(self):
+        for rid, texts in self.MUST.items():
+            for t in texts:
+                self.assertIn(rid, ids(compliance.check(t, profile=PROFILE)), t)
+
+    def test_not_caught(self):
+        for rid, texts in self.MUST_NOT.items():
+            for t in texts:
+                self.assertNotIn(rid, ids(compliance.check(t, profile=PROFILE)), t)
+
+    def test_harmless_sentences_pass(self):
+        for t in ("Put your dog on a leash near the road.", "Start your cat on a puzzle feeder.",
+                  "Visit us at 123 Main St.", "New address: 450 Calle Loiza.",
+                  "We can't cure everything, but we can help.", "Our 24/7 emergency line is always open."):
+            self.assertEqual(compliance.autofix(t, profile=PROFILE).verdict, "PASS", t)
+
+    def test_client_address_still_blocked(self):
+        self.assertIn("CLIENT-ADDRESS", ids(compliance.check("Max lives at 1520 Calle Loiza.", profile=PROFILE)))
+
+
+class AutopilotReview(unittest.TestCase):
+    def setUp(self):
+        self.trig = load("trigger_review", ROOT / "autopilot" / "trigger.py")
+        self.cfg = json.loads((FIX / "autopilot-config.json").read_text())
+
+    def test_templates_end_with_advice_line(self):
+        tpl = json.loads((ROOT / "autopilot" / "templates.json").read_text())
+        for key, entry in tpl.items():
+            self.assertTrue(entry["en"].rstrip().endswith("{advice_line}"), key)
+
+    def test_extra_check_rejects_unrelated_brand(self):
+        ev = self.trig.events(self.cfg, fixtures=FEEDS, today="2026-02-25")[0]
+        tpl = json.loads((ROOT / "autopilot" / "templates.json").read_text())
+        text = tpl["recall"]["en"].format_map({**self.cfg["profile"], **ev["fields"]})
+        self.assertEqual(self.trig.extra_check(ev, text), [])
+        bad = text + "\nBlue Buffalo and Purina may also be affected."
+        self.assertTrue(any("Blue Buffalo" in p for p in self.trig.extra_check(ev, bad)))
+        self.assertTrue(self.trig.extra_check(ev, text.replace(ev["data"]["link"], "")))
+        heat = self.trig.events(self.cfg, fixtures=FEEDS, today="2026-11-14")[0]
+        self.assertEqual(self.trig.extra_check(heat, "anything"), [])
+
+    def test_aged_out_recall_is_reported(self):
+        import contextlib
+        import io
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            self.trig.events(self.cfg, fixtures=FEEDS, today="2026-02-28")
+        self.assertIn("Elite Treats", buf.getvalue())
+        self.assertIn("post it by hand", buf.getvalue())
+
+    def test_local_date_from_profile_timezone(self):
+        import datetime as dt
+        utc_today = dt.datetime.now(dt.timezone.utc).date().isoformat()
+        got = self.trig.local_today({"timezone": "Pacific/Kiritimati"}, utc_today)  # UTC+14
+        from zoneinfo import ZoneInfo
+        self.assertEqual(got, dt.datetime.now(ZoneInfo("Pacific/Kiritimati")).date())
+        self.assertEqual(self.trig.local_today({"timezone": "America/Puerto_Rico"}, "2026-02-25"),
+                         dt.date(2026, 2, 25))  # an explicit test date wins
+
+    def test_references_do_not_point_at_test_fixtures(self):
+        for name in ("sources.md", "calendar.md"):
+            self.assertNotIn("tests/fixtures", (ROOT / "references" / name).read_text(encoding="utf-8"), name)

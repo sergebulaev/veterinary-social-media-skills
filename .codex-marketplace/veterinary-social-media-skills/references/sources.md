@@ -31,12 +31,13 @@ Contents
   `filter_items(items, PET, EXCLUDE_PET)`. The keyword list catches "dog",
   "cat", "pet", "canine", "feline", "veterinary", "horse" in the title or
   summary; it excludes "hot dog", "corn dog", "catfish".
-- **Known gaps:** on 2026-11-19 the live feed had no pet item; its one animal
-  item, "Laub's Feeding & Cubing, Inc. Voluntary Recalls Grade A Mini Hay
-  Cubes" (Nov 10, 2026), is missed by the keywords. Read the whole feed by eye
-  once a week, or use the FDA animal recalls page below.
-- **Fixtures:** `tests/fixtures/feeds/fda-recalls.xml` is the live feed of
-  2026-11-19 (no pet item). `tests/fixtures/feeds/fda-recalls-pet.xml` is the
+- **Known gaps:** keywords are keywords. On 2026-11-19 the live feed's one
+  animal item was "Laub's Feeding & Cubing, Inc. Voluntary Recalls Grade A Mini
+  Hay Cubes" (Nov 10, 2026); the filter now matches hay cubes, horses,
+  rabbits and livestock feed, but read the whole feed by eye once a week, or
+  use the FDA animal recalls page below.
+- **Saved copies for the bundle's own tests** (not for planning): the live
+  feed of 2026-11-19 (no pet item), and `fda-recalls-pet.xml`, the
   same feed as archived by the Wayback Machine on 2026-03-12
   (`https://web.archive.org/web/20260312134630/https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/recalls/rss.xml`),
   trimmed to 5 of its 20 items, text unchanged: three pet items (GO Raw LLC,
@@ -61,7 +62,7 @@ Contents
   save it as `nws_zones` in the profile.
 - **Parser:** `lib/feeds/nws_alerts.py`: `parse(raw)` gives event, headline,
   zones (UGC codes), onset, ends, sender, instruction.
-- **Fixture:** `tests/fixtures/feeds/nws-alerts-heat.json`, three real updates
+- **Saved copy for the bundle's own tests:** three real updates
   of one Heat Advisory by NWS San Juan PR on 2026-11-14 for zones
   PRZ001-PRZ013 and VIZ001-VIZ002. The radar makes one post from the three.
 - **Used by:** `vet-pet-risk-radar` and the autopilot (cron three times a day).
@@ -121,8 +122,9 @@ Contents
 - Patients, only with a `consent.md` entry (asset, date, scope, expiry): no
   owner surname, address or microchip.
 - Staff pets, new equipment, rescue and shelter partners, vaccine clinics,
-  holiday hours (`tests/fixtures/feeds/holidays-2026-us.json` shows the
-  year's federal holidays).
+  holiday hours (federal holidays for any year:
+  `https://date.nager.at/api/v3/PublicHolidays/<year>/US`, parser
+  `lib/feeds/holidays.py`).
 - Questions clients asked this week (anonymized): the best education posts.
 - Your facts in `facts.md` (species you see, certifications, years open).
 

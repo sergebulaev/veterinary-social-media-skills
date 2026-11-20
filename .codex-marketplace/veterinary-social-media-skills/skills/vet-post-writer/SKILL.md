@@ -116,6 +116,9 @@ End with: `learned: ...`.
   treat disease is regulated as an animal drug.
 - **The advice line** under every post that talks about symptoms, toxins,
   recalls or heat: `advice_line` from the profile.
+- **"Specialist" and "board-certified"** only for a diplomate of an
+  AVMA-recognized specialty organization, shown in `facts.md`.
+- **The clinic's own address** (profile `address`) is fine; a client's never.
 - **Graphic images** (surgery, wounds, blood, euthanasia) are flagged:
   warning, crop, or leave out, and owner consent.
 - **HIPAA does not apply to veterinary records**; confidentiality comes

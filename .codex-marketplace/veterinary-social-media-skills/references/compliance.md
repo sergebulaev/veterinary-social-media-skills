@@ -63,7 +63,8 @@ with who agreed, the date, the networks and an expiry. No entry, no post.
 |---|---|---|---|---|
 | CONSENT-PATIENT | flag | An identifiable patient or client needs a `consent.md` entry that covers this network and has not expired | "Meet Luna, our patient of the week!" with no entry | add the entry, or use a staff pet |
 | OWNER-SURNAME | flag | No owner surname or "the X family"; the pet's name and, with consent, the owner's first name | "Thanks to the Smith family!" | "Thanks to Luna's family!" |
-| CLIENT-PRIVATE-DATA | block | No microchip number, home address or record details (chart, bloodwork, lab results), even with photo consent | "Microchip 985112345678901", "his bloodwork showed..." | leave them out |
+| CLIENT-PRIVATE-DATA | block | No microchip number or record details (chart, bloodwork, lab results), even with photo consent | "Microchip 985112345678901", "his bloodwork showed..." | leave them out |
+| CLIENT-ADDRESS | block | No street address that may be a client's home. The clinic's own address (profile field `address`) is fine in a sentence that says it is the clinic's | "Max lives at 1520 Calle Loiza." | "Visit us at <address from the profile>." |
 
 ## No diagnosis or prescribing for pets you have not examined (VCPR)
 
@@ -77,13 +78,13 @@ qualifies.
 
 | Id | Level | Rule | Fails | Fix |
 |---|---|---|---|---|
-| VET-REMOTE-DIAGNOSIS | block | No diagnosis, treatment or "no need to see a vet" for an animal the clinic has not examined | "From your photo that looks like mange. Start him on ivermectin." | "We can't tell from a photo. Redness and hair loss have many causes; please book an exam with us or your own vet." |
+| VET-REMOTE-DIAGNOSIS | block | No diagnosis ("this is just allergies", "it is probably arthritis", "your dog probably has fleas"), no home treatment ("induce vomiting with hydrogen peroxide", "an antihistamine should help", "start him on antibiotics") and no "you don't need to come in, just watch him" for an animal the clinic has not examined | "From your photo that looks like mange. Start him on ivermectin." | "We can't tell from a photo. Redness and hair loss have many causes; please book an exam with us or your own vet." |
 
 ## No drug dosing
 
 | Id | Level | Rule | Fails | Fix |
 |---|---|---|---|---|
-| VET-DOSING | block | No doses (mg, ml, tablets per pound), no human medicines suggested for pets | "Give 1 ml per 10 lb", "Try Benadryl for the itching" | "Ask your vet about the right medicine and dose for your pet." Warnings are fine: "Never give your dog ibuprofen." |
+| VET-DOSING | block | No doses (mg, ml, tablets per pound or per weight, times a day), no human medicines suggested for pets | "Give 1 ml per 10 lb", "For a 50 lb dog, 2 tablets of Pepto twice a day", "Benadryl can help with mild itching", "Try Benadryl for the itching" | "Ask your vet about the right medicine and dose for your pet." Warnings are fine, judged sentence by sentence: "Never give your dog ibuprofen", "Using Tylenol on cats can kill them" |
 
 Doses depend on species, weight, health and other drugs; extra-label use
 needs a VCPR (21 CFR 530). Drug names may appear in general education
@@ -105,7 +106,7 @@ treat or prevent disease is a drug under the FD&C Act (21 U.S.C. 321(g)(1)).
 
 | Id | Level | Rule |
 |---|---|---|
-| VET-ADVICE-LINE | fix | A post about symptoms, toxins, parasites, vaccines, recalls or weather risk ends with the profile's `advice_line` (or already says "call us / call your vet") |
+| VET-ADVICE-LINE | fix | A post about symptoms, toxins, parasites, vaccines, recalls or weather risk ends with the profile's `advice_line` (or already says "call us / call your vet"). The autopilot templates and the radar always end with it. "Our 24/7 emergency line" alone does not trigger it |
 
 Default line (the owner edits it in `profile.md`): "General pet health
 information, not advice for your pet. Worried? Call us or your own
@@ -117,8 +118,8 @@ profile a health post fails until the owner adds it.
 
 | Id | Level | Rule | Fails | Passes |
 |---|---|---|---|---|
-| RECALL-FDA-LINK | block | A recall post links the FDA notice (fda.gov) | "Elite Treats is recalling chicken chips!" (no link) | the same with "FDA notice: https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/..." |
-| RECALL-SPECULATION | flag | Nothing beyond the notice: no other brand, no "probably affected too", no "avoid all raw food" | "Blue Buffalo and Purina are probably affected too, switch brands now." | only the company, product, lots and reason the notice states |
+| RECALL-FDA-LINK | block | A recall post links the FDA notice as `https://www.fda.gov/...` (a look-alike URL that merely contains "fda.gov/" does not count) | "Elite Treats is recalling chicken chips!" (no link) | the same with "FDA notice: https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/..." |
+| RECALL-SPECULATION | flag | Nothing beyond the notice: no other brand, no "may also be affected", no "switch to <brand>", no "avoid all raw food". The autopilot also rejects a recall draft that names anything the notice does not (`extra_check` in `autopilot/trigger.py`) | "Blue Buffalo and Purina are probably affected too, switch brands now." | only the company, product, lots and reason the notice states |
 
 Quote the company, product, size, lots, dates and reason **exactly as the
 FDA notice states them** (the RSS summary is cut short: read the page). FDA
@@ -138,6 +139,19 @@ the notice does not contain, and the writer removes each one that is a brand.
 Veterinary school media policies restrict graphic images; Meta's Community
 Standards limit or label graphic medical content. A before-and-after needs
 consent for both photos.
+
+## Specialist and board-certified claims
+
+| Id | Level | Rule | Fails | Passes |
+|---|---|---|---|---|
+| VET-SPECIALIST | flag | "Specialist" or "board-certified" only for a veterinarian currently certified by an AVMA-recognized veterinary specialty organization, for that specialty; never "board eligible" | "Our dental specialist Dr. Ana" with no diplomate status in `facts.md` | "Dr. <name>, Diplomate of the American Veterinary Dental College" when `facts.md` shows it |
+
+Source: AVMA guidelines on the identification of board-certified
+veterinarians and the AVMA Principles of Veterinary Medical Ethics (claiming
+a certification not awarded and maintained is unethical); several state
+boards say the same in their rules (not verified one by one). A
+general-practice vet with a special interest says "special interest in
+dentistry", not "dental specialist".
 
 ## Superlatives
 

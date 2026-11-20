@@ -15,8 +15,8 @@ from . import rss  # lib/feeds/rss.py (general core)
 URL = "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/recalls/rss.xml"
 FIXTURE = "fda-recalls.xml"
 SOURCE = "U.S. Food and Drug Administration, Recalls, Market Withdrawals and Safety Alerts"
-PET = r"\b(pet|pets|dog|dogs|cat|cats|canine|feline|kibble|puppy|kitten|animal (food|feed|drug)|treats? for (dogs|cats)|veterinary|horse|equine)\b"
-EXCLUDE_PET = r"\b(hot ?dog|corn ?dog|dog ?fish|catfish|cat(?:alog|egory))\b"
+PET = r"\b(pet|pets|dog|dogs|cat|cats|canine|feline|kibble|puppy|kitten|animal (food|feed|drug)|treats? for (dogs|cats)|veterinary|horses?|equine|rabbits?|hay cubes?|livestock|(horse|cattle|livestock|poultry) feed)\b"
+EXCLUDE_PET = r"\b(hot ?dogs?|corn ?dogs?|dog ?fish|catfish|cat(?:alog|egory))\b"
 DENTAL = r"\b(dental|tooth|teeth|denture|orthodontic|mouthwash|toothpaste|fluoride)\b"
 
 

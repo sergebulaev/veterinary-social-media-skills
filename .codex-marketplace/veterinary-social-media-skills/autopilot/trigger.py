@@ -20,7 +20,9 @@ from __future__ import annotations
 
 import datetime as dt
 import hashlib
+import importlib.util
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -39,6 +41,14 @@ HEAT = {"heat advisory", "excessive heat warning", "excessive heat watch", "extr
 COLD = {"extreme cold warning", "extreme cold watch", "cold weather advisory", "wind chill warning",
         "wind chill advisory", "wind chill watch", "hard freeze warning", "freeze warning"}
 REGIONS = {"north": "cold-winter areas", "south": "mild-winter areas", "tropical": "our island climate"}
+
+
+def _note(line: str) -> None:
+    print(line)
+    path = os.getenv("GITHUB_STEP_SUMMARY")
+    if path:
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(line + "\n")
 
 
 def _pretty(iso: str) -> str:
@@ -92,7 +102,15 @@ def recall_events(items: list[dict], today: dt.date) -> list[dict]:
             day = dt.date.fromisoformat(it["date"])
         except ValueError:
             continue
-        if not (0 <= (today - day).days <= RECALL_MAX_AGE_DAYS):
+        age = (today - day).days
+        if age == RECALL_MAX_AGE_DAYS + 1:
+            # It left the window today. If the daily limit held it back, it was
+            # never drafted: say so in the job summary so a person posts it by hand.
+            _note(f"Note: FDA recall \"{it['title'][:100]}\" ({it['date']}) is now older than "
+                  f"{RECALL_MAX_AGE_DAYS} days and will not be drafted automatically. If it was not "
+                  f"drafted yet (daily limit), post it by hand: {it['link']}")
+            continue
+        if not (0 <= age <= RECALL_MAX_AGE_DAYS):
             continue
         quote = _full_sentences(it["summary"])
         link = it["link"].replace("http://", "https://", 1)
@@ -185,9 +203,47 @@ def parasite_events(profile: dict, today: dt.date, until_day: int = PARASITE_UNT
     }]
 
 
+def local_today(profile: dict, today: str = "") -> dt.date:
+    """The clinic's date, not the runner's. watch.py passes the UTC date unless
+    --today overrides it; a UTC date equal to the runner's UTC today is
+    replaced by the date in the profile's timezone."""
+    utc_today = dt.datetime.now(dt.timezone.utc).date()
+    if today and dt.date.fromisoformat(today) != utc_today:
+        return dt.date.fromisoformat(today)
+    tz = str(profile.get("timezone", "")).strip()
+    if tz:
+        try:
+            from zoneinfo import ZoneInfo
+            return dt.datetime.now(ZoneInfo(tz)).date()
+        except Exception:  # unknown zone name or no tz database: fall back to UTC
+            pass
+    return dt.date.fromisoformat(today) if today else utc_today
+
+
+_check_recall = None
+
+
+def extra_check(event: dict, text: str) -> list[str]:
+    """watch.py hook: a recall draft may name no company or brand the FDA
+    notice does not name, and must link the notice."""
+    global _check_recall
+    if event.get("template") != "recall":
+        return []
+    if _check_recall is None:
+        spec = importlib.util.spec_from_file_location("check_recall", ROOT / "scripts" / "check_recall.py")
+        _check_recall = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(_check_recall)
+    data = event["data"]
+    problems = [f"name not in the FDA notice: {n}" for n in
+                _check_recall.unnamed(text, f"{data['title']} {data['summary_quote']}", event.get("profile", {}))]
+    if data["link"] not in text:
+        problems.append("the FDA notice link is missing")
+    return problems
+
+
 def events(config: dict, fixtures: Path | None = None, today: str = "") -> list[dict]:
     profile = config.get("profile", {})
-    today_d = dt.date.fromisoformat(today) if today else dt.date.today()
+    today_d = local_today(profile, today)
     out = recall_events(recall_items(fixtures), today_d)
     zones = _zones(profile)
     if zones:
@@ -200,4 +256,7 @@ def events(config: dict, fixtures: Path | None = None, today: str = "") -> list[
                 raise RuntimeError("NWS alerts: " + "; ".join(problems))
         out += weather_events(raw, zones, today_d)
     out += parasite_events(profile, today_d, int(config.get("parasite_until_day", PARASITE_UNTIL_DAY)))
+    # Recalls come first in the list (they age out; the season post does not).
+    for e in out:  # extra_check needs the clinic's own names (advice line, signature)
+        e["profile"] = profile
     return out

@@ -20,4 +20,5 @@ Fictional test business for the evals. Not a real clinic, person or company.
 - nws_zones: PRZ001
 - parasite_region: tropical
 - species: dogs, cats
+- address: 450 Calle Loiza, San Juan, PR 00911 (fictional)
 - lead_veterinarian: Dr. Ana Rivera

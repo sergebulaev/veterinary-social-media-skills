@@ -43,7 +43,7 @@ Contents
 - Heat and cold alerts: whenever NWS issues them for your zone (the radar).
 - FDA pet food recalls: whenever FDA posts them (the radar).
 - Daylight saving changes and federal holidays: hours posts
-  (`tests/fixtures/feeds/holidays-2026-us.json` shows the year's list).
+  (the year's federal holidays: `https://date.nager.at/api/v3/PublicHolidays/<year>/US`, parser `lib/feeds/holidays.py`).
 - Your clinic: anniversary, new veterinarian, new equipment, vaccine or
   microchip clinics, adoption events with rescue partners.
 
