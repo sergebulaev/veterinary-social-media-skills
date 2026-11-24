@@ -5,7 +5,7 @@
     "url": "https://github.com/sergebulaev"
   },
   "metadata": {
-    "description": "Claude skills for veterinary social media: post ideas from FDA pet food recalls, NWS heat alerts and the parasite season, owner consent and no-diagnosis check, images and scheduling. Claude Code, Codex, Claude."
+    "description": "Claude skills for veterinary social media posts and veterinary marketing: same-day posts from FDA pet food recalls, NWS heat alerts and the parasite season, owner consent and no-diagnosis check, images, drafts in Publora. Claude Code, Codex, Claude."
   },
   "plugins": [
     {
