@@ -138,7 +138,7 @@ this month" and stop. A quiet day is a result, not a reason to invent one.
    the FDA title, check the lot on the notice, stop feeding it, pet sick? call
    your veterinarian), heat ("<event>: walking your dog today"), season
    ("<Month>: <theme>"). `lib.cards.render(spec, business_name=...)` picks the
-   template (post-card fallback today). No AI image of an animal, no product
+   template (checklist-card or stat-card; post-card only on an older catalog). No AI image of an animal, no product
    photo of the recalled brand (trademark, and it is not the clinic's photo).
 9. **Drafts** in Publora, one per post (`../../references/publishing.md`).
    Same day matters: say so in the read-back. Scheduling only after a
