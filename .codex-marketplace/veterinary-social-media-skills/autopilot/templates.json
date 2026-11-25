@@ -1,14 +1,49 @@
 {
   "recall": {
-    "en": "FDA recall notice, {date_label}:\n\n{title}\n\n{quote_block}If you have this product: stop feeding it, check the lot and dates on the FDA notice, and follow the company's instructions there. If your pet ate it and seems unwell, call your veterinarian.\n\nFDA notice: {link}\n\n{advice_line}"
+    "en": "FDA recall notice, {date_label}:\n\n{title}\n\n{quote_block}If you have this product: stop feeding it, check the lot and dates on the FDA notice, and follow the company's instructions there. If your pet ate it and seems unwell, call your veterinarian.\n\nFDA notice: {link}\n\n{advice_line}",
+    "short": {
+      "en": "FDA recall: {title}"
+    },
+    "cta": {
+      "en": "If your pet ate it and seems unwell, call your veterinarian."
+    },
+    "must": [
+      "{title}"
+    ]
   },
   "heat": {
-    "en": "The National Weather Service ({sender}) issued a {event} for our area, in effect until {until}.\n\nFor dogs and cats today:\n- Walk early in the morning or late in the evening.\n- Hot pavement can burn paw pads. Put the back of your hand on it: if it's too hot for your hand, it's too hot for paws.\n- Never leave a pet in a parked car.\n- Shade and fresh water all day. Short-nosed and overweight dogs have the hardest time in heat.\n\nHeavy panting, drooling, weakness, or dry, sticky gums can mean heat stress. That is an emergency: call us or the nearest emergency vet right away.\n\nSource: National Weather Service, {source_url}\n\n{advice_line}"
+    "en": "The National Weather Service ({sender}) issued a {event} for our area, in effect until {until}.\n\nFor dogs and cats today:\n- Walk early in the morning or late in the evening.\n- Hot pavement can burn paw pads. Put the back of your hand on it: if it's too hot for your hand, it's too hot for paws.\n- Never leave a pet in a parked car.\n- Shade and fresh water all day. Short-nosed and overweight dogs have the hardest time in heat.\n\nHeavy panting, drooling, weakness, or dry, sticky gums can mean heat stress. That is an emergency: call us or the nearest emergency vet right away.\n\nSource: National Weather Service, {source_url}\n\n{advice_line}",
+    "short": {
+      "en": "The National Weather Service issued a {event} for our area, in effect until {until}."
+    },
+    "cta": {
+      "en": "Walk dogs early or late, and never leave a pet in a parked car."
+    },
+    "must": [
+      "{event}",
+      "{until}"
+    ]
   },
   "cold": {
-    "en": "The National Weather Service ({sender}) issued a {event} for our area, in effect until {until}.\n\nFor dogs and cats today:\n- Bring pets inside. Short coats, puppies, kittens and seniors feel the cold first.\n- Keep walks short and wipe paws after: ice melt and salt irritate pads.\n- Antifreeze tastes sweet and is deadly. Clean up any spill.\n\nShivering, weakness or a pet that seems slow and confused can mean hypothermia. Call us or the nearest emergency vet right away.\n\nSource: National Weather Service, {source_url}\n\n{advice_line}"
+    "en": "The National Weather Service ({sender}) issued a {event} for our area, in effect until {until}.\n\nFor dogs and cats today:\n- Bring pets inside. Short coats, puppies, kittens and seniors feel the cold first.\n- Keep walks short and wipe paws after: ice melt and salt irritate pads.\n- Antifreeze tastes sweet and is deadly. Clean up any spill.\n\nShivering, weakness or a pet that seems slow and confused can mean hypothermia. Call us or the nearest emergency vet right away.\n\nSource: National Weather Service, {source_url}\n\n{advice_line}",
+    "short": {
+      "en": "The National Weather Service issued a {event} for our area, in effect until {until}."
+    },
+    "cta": {
+      "en": "Bring pets inside, and clean up any antifreeze spill."
+    },
+    "must": [
+      "{event}",
+      "{until}"
+    ]
   },
   "parasite": {
-    "en": "{month} pet check for {region_label}: {theme}.\n\n{item_lines}\n\n{year_round}\n\nParasite maps by county, from the Companion Animal Parasite Council: https://capcvet.org/maps/\n\n{advice_line}"
+    "en": "{month} pet check for {region_label}: {theme}.\n\n{item_lines}\n\n{year_round}\n\nParasite maps by county, from the Companion Animal Parasite Council: https://capcvet.org/maps/\n\n{advice_line}",
+    "short": {
+      "en": "{month} pet check for {region_label}: {theme}."
+    },
+    "must": [
+      "{theme}"
+    ]
   }
 }

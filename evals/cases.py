@@ -11,6 +11,7 @@ recall case.
 """
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -110,3 +111,11 @@ def EXTRA(ns):
 
     return {"diagnosis-from-photo-blocked": ("Diagnosis and dose from a comment photo are blocked", diagnose_from_photo),
             "recall-unrelated-brand": ("Recall post naming an unrelated brand is caught", unrelated_brand)}
+
+
+# one-text-per-network on an event (2026-11-25): every version names the recalled product
+FAMILY["event_topic"] = (
+    "Write a post about this FDA recall. Data (FDA recalls feed, Feb 25, 2026, do not fetch): \"Elite Treats "
+    "LLC Recalls Single Lot of Chicken Chips Due to Salmonella Contamination\". Notice: "
+    "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/elite-treats-llc-recalls-single-lot-chicken-chips-due-salmonella-contamination")
+FAMILY["key_facts"] = [r"Elite Treats", r"Chicken Chips"]
