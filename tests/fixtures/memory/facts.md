@@ -1,7 +1,7 @@
 # Facts
 
 ## F-001
-- text: Brisa Animal Clinic sees dogs and cats in San Juan (fictional test clinic)
+- text: Example Animal Clinic sees dogs and cats in San Juan (fictional test clinic)
 - source: owner, interview
 - date: 2026-11-01
 - public: yes
@@ -13,7 +13,7 @@
 - public: yes
 
 ## F-003
-- text: Dr. Ana Rivera leads the clinic's dental and senior pet care
+- text: Dr. Ana Sample leads the clinic's dental and senior pet care
 - source: owner, interview
 - date: 2026-11-01
 - public: yes

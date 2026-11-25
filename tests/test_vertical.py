@@ -113,7 +113,7 @@ class Privacy(unittest.TestCase):
         rep = compliance.check("Meet Luna, our patient of the week! Thanks to the Smith family.", profile=PROFILE)
         self.assertIn("OWNER-SURNAME", ids(rep))
         self.assertIn("CONSENT-PATIENT", ids(rep))
-        self.assertNotIn("OWNER-SURNAME", ids(compliance.check("Dr. Ana Rivera checked Luna's teeth.",
+        self.assertNotIn("OWNER-SURNAME", ids(compliance.check("Dr. Ana Sample checked Luna's teeth.",
                                                                profile=PROFILE)))
 
     def test_graphic_and_hipaa_flags(self):
@@ -271,7 +271,7 @@ class ReviewRegressions(unittest.TestCase):
         "RECALL-FDA-LINK": ["Elite Treats LLC recalls a single lot of Chicken Chips. https://www.fda.gov/safety/x"],
         "RECALL-SPECULATION": ["Elite Treats is recalling a lot that may be contaminated with Salmonella.",
                                "Switching foods slowly helps: switch to the new food over a week."],
-        "VET-SPECIALIST": ["Dr. Ana Rivera, Diplomate of the American Veterinary Dental College, is our specialist."],
+        "VET-SPECIALIST": ["Dr. Ana Sample, Diplomate of the American Veterinary Dental College, is our specialist."],
     }
 
     def test_caught(self):
