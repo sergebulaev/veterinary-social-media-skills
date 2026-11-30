@@ -1,4 +1,4 @@
-# Veterinary social media post ideas (115)
+# Veterinary social media post ideas (163)
 
 Ideas for veterinarians and veterinary clinics, grouped by pillar, each with
 a first line you can adapt. None diagnoses a pet, gives a dose, promises a
@@ -14,6 +14,7 @@ Contents
 - Toxic foods, plants and household hazards (66-80)
 - Myths and questions owners ask (81-95)
 - Patients, people and the clinic (96-115)
+- Month by month (116-163)
 
 ## Pet risk today: recalls, weather, season (1-20)
 
@@ -150,3 +151,54 @@ Contents
 113. A day without photos: a text post on how we keep your pet's records confidential.
 114. Volunteer day at the shelter with our team.
 115. "We're hiring": what working at our clinic is like.
+
+## Month by month (116-163)
+
+116. January: "New year, new prevention calendar": book every pet's checkup and prevention refills now.
+117. January: National Train Your Dog Month (APDT): one short training tip from our team each week.
+118. January: Walk Your Pet Month: shorter walks for short coats and seniors on cold days. (AVMA cold weather page)
+119. January: Martin Luther King Jr. Day hours and where to go after hours (emergency_line).
+120. February: World Spay Day (HSUS): why we ask about your pet's age, breed and health first.
+121. February: Valentine's Day: chocolate boxes and bouquets with lilies stay out of pets' reach. (ASPCA APCC)
+122. February: Dental month wrap-up: what our team checked this month, before-and-after only with consent for both photos.
+123. February: Presidents' Day weekend hours and the after-hours line (emergency_line).
+124. March: Poison Prevention Awareness Month (ASPCA Animal Poison Control): one household hazard a week.
+125. March: National Poison Prevention Week: a walk through a kitchen, cabinet by cabinet, looking for pet hazards.
+126. March: Daylight saving time starts: pets on a schedule notice the hour, so shift meals gradually.
+127. March: Spring cleaning: where to store sprays, bleach and dishwasher pods away from paws and noses.
+128. April: National Heartworm Awareness Month (American Heartworm Society): what our yearly heartworm test looks for.
+129. April: Prevention of Cruelty to Animals Month (ASPCA): how to report an animal you think is neglected.
+130. April: Easter baskets: plastic grass, chocolate eggs and lilies stay out of pets' reach. (ASPCA APCC)
+131. April: Spring itch: scratching, licked paws and ear shaking have many causes, so book an exam.
+132. May: National Pet Week (AVMA, first full week of the month): a staff pet each day.
+133. May: Lyme Disease Awareness Month: how ticks pass disease to dogs and people, and the tick check.
+134. May: Memorial Day weekend: cookout scraps, hours and where to go after hours (emergency_line).
+135. May: Graduation parties and guests: a quiet room for anxious pets and a closed front door.
+136. June: Adopt a Shelter Cat Month (American Humane): your new cat's first week at home.
+137. June: National Pet Preparedness Month: photograph your pet's vaccine records and keep them in your phone.
+138. June: Take Your Dog to Work Day (Pet Sitters International, the Friday after Father's Day): meet the dogs at our office.
+139. June: Atlantic hurricane season opens June 1: put your pet's carrier where you can reach it fast.
+140. July: Lost Pet Prevention Month: update the microchip contact details before the holiday weekend.
+141. July: Summer road trips: water, shade and a crate or seat belt for every pet in the car.
+142. July: Pool and beach days: not every dog swims well; a life vest, fresh water and shade.
+143. August: Check the Chip Day, August 15 (AAHA and AVMA): ask us to scan your pet's chip at any visit.
+144. August: International Cat Day: how we make cat visits calmer, from the carrier to the exam table.
+145. August: Back to school: signs of a pet missing the family when the house goes quiet.
+146. August: Hurricane season gets busier: refill your pet's medicine before a storm, not after.
+147. September: Animal Pain Awareness Month (IVAPM): signs owners notice when a pet may be hurting.
+148. September: National Preparedness Month (FEMA): film our team packing a pet go-bag, item by item.
+149. September: Labor Day weekend hours and where to go after hours (emergency_line).
+150. September: Peak of hurricane season: where your pet's records are if the clinic is closed after a storm.
+151. October: Adopt a Shelter Dog Month (American Humane): the first vet visit for an adopted adult dog.
+152. October: National Veterinary Technician Week (NAVTA): thank-you posts for the technicians on our team.
+153. October: Costume try-on at home: let your pet sniff it first, and stop if they seem stressed.
+154. October: Trick-or-treat night: doorbells and open doors, a quiet room and ID tags on.
+155. November: Adopt a Senior Pet Month: what an older pet's first checkup with us includes.
+156. November: Pet Cancer Awareness Month (Animal Cancer Foundation): any new lump is worth showing us; we don't guess from photos.
+157. November: Atlantic hurricane season ends November 30: restock the pet go-bag for next year.
+158. November: Daylight saving time ends: darker evening walks, so reflective collars and leashes.
+159. December: Pets as holiday gifts: questions to ask before giving an animal as a present.
+160. December: Mistletoe, holly and poinsettias in holiday decorations: what to keep out of reach. (ASPCA APCC)
+161. December: New Year's Eve fireworks: a quiet room, ID tags on and the curtains closed.
+162. December: Holiday hours for both long weekends, posted once, with the after-hours line (emergency_line).
+163. December: Year in review: the client questions we heard most this year, answered in general terms.

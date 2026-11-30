@@ -62,7 +62,7 @@ This bundle writes your clinic's own organic posts: recall alerts, heat and cold
 
 ### What should veterinarians and veterinary clinics post on social media?
 
-Posts that start from data your clients care about: today's pet risk posts: an FDA pet food or animal drug recall, a heat or cold alert for the clinic's area, this month's parasite and seasonal risk. Add pet risk today: recalls, weather, season, parasites and prevention, dental, nutrition and weight, puppies, kittens and seniors. The skill has 115 post ideas and a calendar for the year.
+Posts that start from data your clients care about: today's pet risk posts: an FDA pet food or animal drug recall, a heat or cold alert for the clinic's area, this month's parasite and seasonal risk. Add pet risk today: recalls, weather, season, parasites and prevention, dental, nutrition and weight, puppies, kittens and seniors. The skill has 163 post ideas and a calendar for the year.
 
 ### What rules apply to veterinary clinic social media posts?
 
@@ -157,16 +157,16 @@ ideas, lessons, and `consent.md`, the owner consent ledger for patient photos an
 
 **Dates and data in December:** Holiday foods (chocolate, xylitol, grapes and raisins), tinsel and cats, holiday hours.
 
-- Heat advisory today: walk early or late, the back-of-hand pavement check. (NWS alert)
-- Hurricane or storm season: a pet go-bag checklist (food, medicine, records, a photo of your pet). (ready.gov/pets)
-- Flood day: standing water and what can be in it; dry your dog off after walks.
 - "Heartworm test once a year, even on prevention: here's why." (CAPC)
-- Travel with your pet: ask us which parasites are common where you're going.
-- "Is my pet overweight?" The rib check you can do at home.
 - Food puzzles for indoor cats: three ideas from our team.
-- Crate training basics from our team.
-- Making the house easier for a senior dog: rugs, ramps, raised bowls.
+- Your puppy's first visit: what we check and what to bring.
+- Senior cats and the litter box: lower sides help.
 - Grapes and raisins: keep them out of reach. (ASPCA APCC)
+- December: Pets as holiday gifts: questions to ask before giving an animal as a present.
+- December: Mistletoe, holly and poinsettias in holiday decorations: what to keep out of reach. (ASPCA APCC)
+- December: New Year's Eve fireworks: a quiet room, ID tags on and the curtains closed.
+- December: Holiday hours for both long weekends, posted once, with the after-hours line (emergency_line).
+- December: Year in review: the client questions we heard most this year, answered in general terms.
 
 All 100+ ideas: `references/post-ideas.md`. Dates for the year: `references/calendar.md`.
 <!-- post-ideas:end -->
