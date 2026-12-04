@@ -216,7 +216,8 @@
       ],
       "unless_any": [
         "\\bdiplomate of\\b",
-        "\\b(DACV\\w*|DAVDC|DABVP|DACVECC|DACVIM|DACVS|DACVD|DACVO|DACVB|DACT|DACLAM|DACPV|DACVAA|DACVSMR|DAVDC)\\b"
+        "\\b(DACV\\w*|DAVDC|DABVP|DACVECC|DACVIM|DACVS|DACVD|DACVO|DACVB|DACT|DACLAM|DACPV|DACVAA|DACVSMR)\\b",
+        "\\bboard[- ]certified by the American (College|Board|Veterinary Dental College)\\b"
       ],
       "message": "Only a veterinarian currently board-certified by an AVMA ABVS-recognized veterinary specialty organization (or one with comparable certification requirements) may be called a specialist or board-certified, and only for that specialty; 'board eligible' and 'board qualified' are misleading. Confirm facts.md shows the diplomate status, and name the college ('Board Certified by the American College of ...' or 'Diplomate, American College of ...'). A focused general practice says 'practice limited to ...'.",
       "source": "AVMA Principles of Veterinary Medical Ethics (Titles); AVMA guidelines on the identification of board-certified veterinarians; state board rules (e.g. Georgia, not verified one by one)",

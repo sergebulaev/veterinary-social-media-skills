@@ -303,7 +303,8 @@ class ReviewRegressions(unittest.TestCase):
         "RECALL-FDA-LINK": ["Elite Treats LLC recalls a single lot of Chicken Chips. https://www.fda.gov/safety/x"],
         "RECALL-SPECULATION": ["Elite Treats is recalling a lot that may be contaminated with Salmonella.",
                                "Switching foods slowly helps: switch to the new food over a week."],
-        "VET-SPECIALIST": ["Dr. Ana Sample, Diplomate of the American Veterinary Dental College, is our specialist."],
+        "VET-SPECIALIST": ["Dr. Ana Sample, Diplomate of the American Veterinary Dental College, is our specialist.",
+                           "Dr. Ana Sample is Board Certified by the American Veterinary Dental College."],
     }
 
     def test_caught(self):
