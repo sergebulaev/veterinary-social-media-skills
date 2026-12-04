@@ -132,8 +132,8 @@ per account a month.
 - HIPAA does not apply to veterinary records; state confidentiality rules do.
 
 The rules are the bundle's reading of public sources, each with its source
-and the date it was checked (`references/compliance.md`, verified
-2026-11-19, reviewed quarterly). **Not legal advice; you are responsible
+and the date it was checked (`references/compliance.md`, citations
+re-read 2026-12-04, reviewed quarterly). **Not legal advice; you are responsible
 for your posts.**
 
 ## Autopilot: posts while you work

@@ -1,5 +1,5 @@
 {
-  "checked": "2026-11-19",
+  "checked": "2026-12-04",
   "note": "Machine half of references/compliance.md (same ids). Regexes are case-insensitive and run on NFKC-normalized text; (?-i:...) marks the parts that must match capital letters.",
   "rules": [
     {
@@ -18,7 +18,7 @@
       ],
       "message": "Health claims about animals need competent and reliable scientific evidence, and a product claimed to cure or treat disease is regulated as an animal drug. Say what the treatment is for and what owners can expect, without 'cure' or 'guaranteed', and invite them to ask.",
       "source": "FTC Act §5 (15 U.S.C. 45) and FTC health products guidance; FD&C Act drug definition, 21 U.S.C. 321(g)(1)",
-      "checked": "2026-11-19"
+      "checked": "2026-12-04"
     },
     {
       "id": "VET-DOSING",
@@ -48,7 +48,7 @@
       ],
       "message": "A dose in a post is a prescription without an exam. Doses depend on the animal, its weight, its health and other drugs, and many human medicines are dangerous for pets. Name the drug class in general terms if needed and say 'ask your veterinarian about the right dose'.",
       "source": "21 CFR 530.3(i) (valid VCPR) and 21 CFR 530 (extra-label use); state veterinary practice acts",
-      "checked": "2026-11-19",
+      "checked": "2026-12-04",
       "unless_scope": "sentence"
     },
     {
@@ -67,9 +67,9 @@
         "\\bjust (watch|monitor|keep an eye on) (him|her|them|it)\\b",
         "\\byou can (treat|fix|cure) (this|it|that) at home\\b"
       ],
-      "message": "Diagnosing or prescribing for an animal needs a veterinarian-client-patient relationship: the vet has examined the animal or knows its care. A comment photo is not an exam. Say which signs need a vet today, offer an appointment, and point non-clients to their own veterinarian.",
-      "source": "21 CFR 530.3(i); AVMA Model Veterinary Practice Act and state practice acts (VCPR); AVMA Principles of Veterinary Medical Ethics",
-      "checked": "2026-11-19",
+      "message": "Diagnosing or prescribing for an animal needs a veterinarian-client-patient relationship: the vet has recently seen the animal and knows its keeping and care, through an exam or visits to where it is kept. A comment photo is not an exam. Say which signs need a vet today, offer an appointment, and point non-clients to their own veterinarian.",
+      "source": "21 CFR 530.3(i); AVMA Model Veterinary Practice Act (not re-read 2026-12-04) and state practice acts (VCPR); AVMA Principles of Veterinary Medical Ethics",
+      "checked": "2026-12-04",
       "unless_any": [
         "\\b(never|do not|don't) (try to )?induce\\b",
         "\\bwithout (calling|talking to|asking) (us|your vet|a vet|poison control)\\b"
@@ -91,7 +91,7 @@
       "append": "{advice_line}",
       "message": "A post about symptoms, toxins, parasites, recalls or weather risk ends with the clinic's advice line, so a reader knows it is general information and who to call.",
       "source": "bundle rule built on the VCPR (21 CFR 530.3(i)) and the AVMA Principles of Veterinary Medical Ethics",
-      "checked": "2026-11-19"
+      "checked": "2026-12-04"
     },
     {
       "id": "RECALL-FDA-LINK",
@@ -105,7 +105,7 @@
       ],
       "message": "A recall post links the FDA notice it quotes as https://www.fda.gov/..., so owners can check the exact product, lot and dates themselves. No link, no recall post.",
       "source": "bundle rule; FDA posts company recall announcements as a public service (fda.gov recall pages)",
-      "checked": "2026-11-19"
+      "checked": "2026-12-04"
     },
     {
       "id": "RECALL-SPECULATION",
@@ -124,7 +124,7 @@
       ],
       "message": "Quote the company, product, lots and reason exactly as the FDA notice states them. Never name or hint at a brand the notice does not name, and never widen a recall. scripts/check_recall.py lists names in the post that the notice does not contain.",
       "source": "FTC Act §5 (unsubstantiated claims); defamation risk; bundle rule",
-      "checked": "2026-11-19"
+      "checked": "2026-12-04"
     },
     {
       "id": "CLIENT-PRIVATE-DATA",
@@ -137,8 +137,8 @@
         "\\b(his|her|their|your) (chart|records?|bloodwork|lab results|x-rays?) (show|showed|shows|says|said)\\b"
       ],
       "message": "A microchip number, a home address or details from a patient's record never go in a post or a reply, even with photo consent. State practice acts and the AVMA ethics principles make records confidential.",
-      "source": "AVMA Principles of Veterinary Medical Ethics (confidentiality); state veterinary practice acts (record confidentiality, varies by state)",
-      "checked": "2026-11-19"
+      "source": "AVMA Principles of Veterinary Medical Ethics (Confidentiality and record keeping); state veterinary practice acts (record confidentiality, varies by state)",
+      "checked": "2026-12-04"
     },
     {
       "id": "CLIENT-ADDRESS",
@@ -153,8 +153,8 @@
       ],
       "unless_scope": "sentence",
       "message": "A client's home address never goes in a post. The clinic's own address (profile field `address`) is fine in a sentence that says it is the clinic's ('Visit us at...', 'New address:...').",
-      "source": "AVMA Principles of Veterinary Medical Ethics (confidentiality); state veterinary practice acts (record confidentiality, varies by state)",
-      "checked": "2026-11-19"
+      "source": "AVMA Principles of Veterinary Medical Ethics (Confidentiality and record keeping); state veterinary practice acts (record confidentiality, varies by state)",
+      "checked": "2026-12-04"
     },
     {
       "id": "OWNER-SURNAME",
@@ -166,8 +166,8 @@
         "(?-i:\\b(owner|mom|dad|parent|human)s?,? [A-Z][a-z]+ [A-Z][a-z]+)"
       ],
       "message": "Use the pet's name and, at most, the owner's first name if they agreed (consent.md). No surnames. Staff names are fine; this flag looks for owners.",
-      "source": "AVMA Principles of Veterinary Medical Ethics (confidentiality); AVMA@Work online reputation guidance (permission before posting client or patient photos)",
-      "checked": "2026-11-19"
+      "source": "AVMA Principles of Veterinary Medical Ethics (Confidentiality and record keeping); AVMA@Work online reputation guidance (permission before posting client or patient photos)",
+      "checked": "2026-12-04"
     },
     {
       "id": "CONSENT-PATIENT",
@@ -178,8 +178,8 @@
         "\\b(pictured|shown) (here|above|below)? ?(with|is)\\b"
       ],
       "message": "An identifiable patient, owner or story appears only with an entry in consent.md (asset, who agreed, date, scope, expiry). Check the entry covers this network and has not expired.",
-      "source": "AVMA@Work, Best practices to manage your online reputation (permission to post client or patient photos or videos)",
-      "checked": "2026-11-19"
+      "source": "AVMA, Best practices to manage your online reputation (permission to post client or patient photos or videos)",
+      "checked": "2026-12-04"
     },
     {
       "id": "GRAPHIC-IMAGE",
@@ -191,8 +191,8 @@
         "\\b(graphic|gory|not for the squeamish)\\b"
       ],
       "message": "Graphic surgery, wound and euthanasia images upset owners and get posts limited. Crop to the healed result, add a warning on networks that allow it, or leave the image out; owner consent always.",
-      "source": "AVMA@Work social media guidance; university veterinary school photo policies (e.g. UC Davis SVM, Purdue); Meta Community Standards on graphic content",
-      "checked": "2026-11-19"
+      "source": "AVMA, Best practices to manage your online reputation (steer clear of photos of pets under anesthesia, in surgery or compromised); university veterinary school photo policies (e.g. UC Davis SVM, Purdue); Meta Community Standards on graphic content (school policies and Meta not re-read 2026-12-04)",
+      "checked": "2026-12-04"
     },
     {
       "id": "HIPAA-MISSTATED",
@@ -203,7 +203,7 @@
       ],
       "message": "HIPAA covers human health information held by health plans, clearinghouses and providers of human health care; it does not cover veterinary records. Say 'we keep your pet's records confidential' instead of 'HIPAA compliant', which could mislead.",
       "source": "45 CFR 160.103 (definitions of covered entity, health care, individual); FTC Act §5",
-      "checked": "2026-11-19"
+      "checked": "2026-12-04"
     },
     {
       "id": "VET-SPECIALIST",
@@ -218,9 +218,9 @@
         "\\bdiplomate of\\b",
         "\\b(DACV\\w*|DAVDC|DABVP|DACVECC|DACVIM|DACVS|DACVD|DACVO|DACVB|DACT|DACLAM|DACPV|DACVAA|DACVSMR|DAVDC)\\b"
       ],
-      "message": "Only a veterinarian currently board-certified by an AVMA-recognized veterinary specialty organization may be called a specialist or board-certified, and only for that specialty; 'board eligible' is misleading. Confirm facts.md shows the diplomate status, and name the college ('Diplomate of the American College of ...').",
-      "source": "AVMA guidelines on the identification of board-certified veterinarians; AVMA Principles of Veterinary Medical Ethics; state board rules (e.g. Georgia, not verified one by one)",
-      "checked": "2026-11-19"
+      "message": "Only a veterinarian currently board-certified by an AVMA ABVS-recognized veterinary specialty organization (or one with comparable certification requirements) may be called a specialist or board-certified, and only for that specialty; 'board eligible' and 'board qualified' are misleading. Confirm facts.md shows the diplomate status, and name the college ('Board Certified by the American College of ...' or 'Diplomate, American College of ...'). A focused general practice says 'practice limited to ...'.",
+      "source": "AVMA Principles of Veterinary Medical Ethics (Titles); AVMA guidelines on the identification of board-certified veterinarians; state board rules (e.g. Georgia, not verified one by one)",
+      "checked": "2026-12-04"
     },
     {
       "id": "VET-SUPERLATIVE",
@@ -238,7 +238,7 @@
       ],
       "message": "'Best vet in town' needs proof the post shows. Use a specific fact from facts.md (years open, certifications, species you see) or a sourced award with its year.",
       "source": "FTC Act §5; state veterinary practice acts on false or misleading advertising (vary by state)",
-      "checked": "2026-11-19"
+      "checked": "2026-12-04"
     }
   ]
 }

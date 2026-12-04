@@ -1,8 +1,9 @@
 # Sources of veterinary post ideas
 
 Where posts come from, how often, in what format, and what to do when a site
-refuses a script. Checked 2026-11-19 from a US server; the HTTP status is
-what a plain script got that day.
+refuses a script. Checked 2026-11-19 from a US server and re-checked
+2026-12-04 (same results unless said); the HTTP status is what a plain script
+got that day.
 
 Contents
 - FDA Recalls RSS, pet food and animal drugs (daily, automatic)
@@ -54,10 +55,14 @@ Contents
 - **What:** active National Weather Service alerts. The radar uses heat
   (Heat Advisory, Extreme Heat Warning or Watch; "Excessive Heat" in older
   alerts) and cold (Extreme Cold Warning or Watch, Cold Weather Advisory,
-  Wind Chill alerts, Freeze Warning).
+  Freeze Warning; NWS retired the Wind Chill and Hard Freeze names on
+  2024-10-01, so they appear only in older alerts).
 - **URL:** `https://api.weather.gov/alerts/active?zone=<zone>` or
   `?area=<state>` (GeoJSON, free, no key, a User-Agent required; **HTTP 200**
-  on 2026-11-19 for `area=PR`). Find your zone:
+  on 2026-11-19 and 2026-12-04 for `area=PR`). For people, link
+  `https://www.weather.gov`: the old alerts site `alerts.weather.gov` was shut
+  down on 2025-12-02 (NWS Service Change Notice 25-73) and no longer
+  resolves. Find your zone:
   `https://api.weather.gov/points/<lat>,<lon>` (the `forecastZone` field) and
   save it as `nws_zones` in the profile.
 - **Parser:** `lib/feeds/nws_alerts.py`: `parse(raw)` gives event, headline,
@@ -95,7 +100,8 @@ Contents
   (HTTP 200). A second look when the RSS keywords miss an item.
 - Outbreaks and advisories:
   `https://www.fda.gov/animal-veterinary/news-events/outbreaks-and-advisories`
-  (no answer within 30 s from our server on 2026-11-19; open in a browser).
+  (no answer within 30 s from our server on 2026-11-19; HTTP 200 on
+  2026-12-04; if it stalls, open it in a browser).
   FDA advisories (for example, a pet food linked to illness) are not always
   recalls; quote them the same way.
 
@@ -110,8 +116,9 @@ Contents
 
 - AVMA pet care pages (walking in heat and cold, pets in vehicles, holiday
   safety): `https://www.avma.org/resources-tools/pet-owners/petcare`. avma.org
-  answered scripts with a bot check on 2026-11-19 (HTTP 200 with an empty
-  challenge page); the bundle read archived copies. Open in a browser.
+  answered scripts with a bot check on 2026-11-19 and 2026-12-04 (HTTP 200
+  with an empty challenge page); the bundle read Internet Archive copies.
+  Open in a browser.
 - National Pet Dental Health Month, every February (AVMA):
   `https://www.avma.org/events/national-pet-dental-health-month`.
 - AVMA Principles of Veterinary Medical Ethics (confidentiality):

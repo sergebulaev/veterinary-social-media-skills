@@ -160,7 +160,7 @@ def weather_events(raw: bytes, zones: list[str], today: dt.date) -> list[dict]:
         until = end_t.strftime("%I:%M %p").lstrip("0") + f" on {end_t.strftime('%b')} {end_t.day}"
         data = {"event": a["event"], "headline": a["headline"], "sender": a["sender"], "zone": hit[0],
                 "onset": a["onset"], "ends": ends, "link": a["link"], "source": nws_alerts.SOURCE}
-        fields = {**data, "until": until, "source_url": "https://alerts.weather.gov"}
+        fields = {**data, "until": until, "source_url": "https://www.weather.gov"}
         if kind == "heat":
             card = {"kind": "checklist", "title": f"{a['event']}: walking your dog today",
                     "items": ["Walk early or late", "Back of your hand on the pavement: too hot for you, too hot for paws",

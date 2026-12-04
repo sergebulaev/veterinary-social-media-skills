@@ -30,8 +30,8 @@ Contents
 | March | Spring ticks wake up; Easter lilies and spring bulbs; spring cleaning products stored away |
 | April | Tick checks after walks; Easter chocolate; heartworm testing before mosquito season |
 | May | First heat days: no pets in parked cars; lawn and garden chemicals |
-| June | Summer heat: walks early or late, the back-of-hand pavement check; hurricane season starts June 1 (Atlantic) |
-| July | July 4 fireworks: pets inside, ID tags and microchip registration checked (AVMA: pets go missing around the Fourth more than at other times of year); barbecue scraps and skewers |
+| June | Summer heat: walks early or late, the back-of-hand pavement check; Atlantic hurricane season runs June 1 to November 30 (NOAA National Hurricane Center) |
+| July | July 4 fireworks: pets inside, ID tags and microchip registration checked (AVMA: fireworks can startle pets and make them run away); barbecue scraps and skewers |
 | August | Peak mosquitoes and heartworm reminders; back to school routines for pets left alone |
 | September | National Preparedness Month (FEMA, September): a go-bag for your pet; fall ticks |
 | October | Halloween candy (chocolate, xylitol) and costumes; fall ticks |

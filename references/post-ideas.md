@@ -162,7 +162,7 @@ Contents
 121. February: Valentine's Day: chocolate boxes and bouquets with lilies stay out of pets' reach. (ASPCA APCC)
 122. February: Dental month wrap-up: what our team checked this month, before-and-after only with consent for both photos.
 123. February: Presidents' Day weekend hours and the after-hours line (emergency_line).
-124. March: Poison Prevention Awareness Month (ASPCA Animal Poison Control): one household hazard a week.
+124. March: poison prevention month at the clinic: one household hazard a week, with the ASPCA Animal Poison Control number.
 125. March: National Poison Prevention Week: a walk through a kitchen, cabinet by cabinet, looking for pet hazards.
 126. March: Daylight saving time starts: pets on a schedule notice the hour, so shift meals gradually.
 127. March: Spring cleaning: where to store sprays, bleach and dishwasher pods away from paws and noses.

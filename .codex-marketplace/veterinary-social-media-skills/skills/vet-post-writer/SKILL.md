@@ -124,7 +124,9 @@ End with: `learned: ...`.
 - **The advice line** under every post that talks about symptoms, toxins,
   recalls or heat: `advice_line` from the profile.
 - **"Specialist" and "board-certified"** only for a diplomate of an
-  AVMA-recognized specialty organization, shown in `facts.md`.
+  AVMA-recognized specialty organization (or one with comparable
+  certification requirements), shown in `facts.md`; a focused general
+  practice says "practice limited to ...".
 - **The clinic's own address** (profile `address`) is fine; a client's never.
 - **Graphic images** (surgery, wounds, blood, euthanasia) are flagged:
   warning, crop, or leave out, and owner consent.

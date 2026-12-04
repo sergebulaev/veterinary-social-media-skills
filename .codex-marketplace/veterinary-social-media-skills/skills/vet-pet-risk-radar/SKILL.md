@@ -83,9 +83,9 @@ this month" and stop. A quiet day is a result, not a reason to invent one.
 3. **Weather.** `https://api.weather.gov/alerts/active?zone=<nws_zones>`
    (`lib.feeds.nws_alerts.parse(lib.feeds.nws_alerts.fetch(zone=...))`). Heat:
    Heat Advisory, Extreme (formerly Excessive) Heat Warning or Watch. Cold:
-   Extreme Cold Warning or Watch, Cold Weather Advisory, Wind Chill alerts,
-   Freeze Warning. NWS often reissues one advisory several times a day: one
-   post per kind per day. Only an alert whose zones include the clinic's. Read
+   Extreme Cold Warning or Watch, Cold Weather Advisory, Freeze Warning
+   (Wind Chill and Hard Freeze alerts are the pre-October 2024 names). NWS
+   often reissues one advisory several times a day: one post per kind per day. Only an alert whose zones include the clinic's. Read
    the newest update: if it says the alert expired or "the threat has ended",
    there is nothing to post; say so.
 4. **Season.** The month's row in `../../references/seasonal-risks.json` for
@@ -123,7 +123,7 @@ this month" and stop. A quiet day is a result, not a reason to invent one.
    radar post with these lines, in this order:
 
    ```
-   <Source line: "FDA notice: https://www.fda.gov/<path>" (https, even when the RSS link is http) | "Source: National Weather Service, https://alerts.weather.gov" | "Parasite maps by county, from the Companion Animal Parasite Council: https://capcvet.org/maps/">
+   <Source line: "FDA notice: https://www.fda.gov/<path>" (https, even when the RSS link is http) | "Source: National Weather Service, https://www.weather.gov" | "Parasite maps by county, from the Companion Animal Parasite Council: https://capcvet.org/maps/">
 
    <advice_line>
    ```

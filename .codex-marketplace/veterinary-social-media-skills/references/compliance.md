@@ -6,8 +6,10 @@ by `scripts/check_post.py` and the autopilot; recall names also by
 `scripts/check_recall.py`. Rules every vertical shares (FTC reviews and
 endorsements, music, placeholders): `compliance-common.md`.
 
-Verified 2026-11-19 against the sources named; reviewed quarterly. **Not
-legal advice.** State veterinary practice acts and board rules differ; where
+Verified: citations re-read 2026-12-04 against the sources named (eCFR,
+govinfo, fda.gov, weather.gov; avma.org through Internet Archive copies,
+because avma.org refuses scripts); what could not be read says "not
+verified". Reviewed quarterly. **Not legal advice.** State veterinary practice acts and board rules differ; where
 this file says "not verified", check your state board.
 
 Contents
@@ -36,12 +38,15 @@ Contents
 
 ## HIPAA does not apply; confidentiality still does
 
-HIPAA's Privacy Rule covers health plans, clearinghouses and providers of
-**human** health care: "health care" is care related to the health of an
-individual, and the individual is the person who is the subject of the
-information (45 CFR 160.103). Veterinary records are not covered. What
-protects them: the AVMA Principles of Veterinary Medical Ethics
-(confidentiality of client and patient information) and state practice acts,
+HIPAA's rules cover health plans, health care clearinghouses and health
+care providers that transmit health information electronically in a covered
+transaction; "health care" is care related to the health of an individual,
+and the individual is the person who is the subject of the information
+(45 CFR 160.103). Veterinary records are not covered. What protects them: the
+AVMA Principles of Veterinary Medical Ethics, section "Confidentiality and
+record keeping" ("The information within veterinary medical records is
+confidential. It must not be released except as required or allowed by law,
+or by client consent."), and state practice acts,
 many of which make veterinary records confidential (the state-by-state list
 was not retrieved: **not verified per state**). In practice the rules for a
 vet's posts look like HIPAA-lite: consent before a patient appears, nothing
@@ -53,9 +58,11 @@ from the record in public.
 
 ## Owner consent and private data
 
-AVMA@Work's online reputation guidance tells practices to make sure they have
-permission before posting client or patient photos or videos; veterinary
-schools (UC Davis SVM, Purdue) require documented owner consent. This bundle
+AVMA's "Best practices to manage your online reputation" tells practices to
+"ensure you have permission to post client or patient photos or videos" and
+suggests a release on the registration or treatment authorization form;
+veterinary schools (UC Davis SVM, Purdue) require documented owner consent
+(not re-read 2026-12-04). This bundle
 keeps the consent in `consent.md`: one entry per photo, video, name or story,
 with who agreed, the date, the networks and an expiry. No entry, no post.
 
@@ -70,8 +77,11 @@ with who agreed, the date, the networks and an expiry. No entry, no post.
 
 A valid veterinarian-client-patient relationship (21 CFR 530.3(i), and the
 state practice acts built on the AVMA model) exists only when the vet has
-recently seen the animal or knows its care. A photo in the comments is not an
-exam. Posts and replies may describe signs that need a vet, never what this
+recently seen the animal **and** is personally acquainted with its keeping and
+care, by examining it or by medically appropriate and timely visits to where
+it is kept. The AVMA Principles of Veterinary Medical Ethics define it the
+same way, with "a timely in-person physical examination". A photo in the
+comments is not an exam. Posts and replies may describe signs that need a vet, never what this
 pet has or what to give it. Telehealth rules for starting a VCPR remotely
 differ by state (**not verified per state**); a public comment never
 qualifies.
@@ -136,22 +146,28 @@ the notice does not contain, and the writer removes each one that is a brand.
 |---|---|---|
 | GRAPHIC-IMAGE | flag | Surgery, wound, blood, necropsy or euthanasia images or videos: warn, crop to the healed result, or leave out; owner consent always |
 
-Veterinary school media policies restrict graphic images; Meta's Community
-Standards limit or label graphic medical content. A before-and-after needs
+AVMA's online reputation guidance: "Steer clear of photos or videos of pets
+under anesthesia, in surgery, or compromised in any way." Veterinary school
+media policies and Meta's Community Standards on graphic content also
+restrict such images (not re-read 2026-12-04). A before-and-after needs
 consent for both photos.
 
 ## Specialist and board-certified claims
 
 | Id | Level | Rule | Fails | Passes |
 |---|---|---|---|---|
-| VET-SPECIALIST | flag | "Specialist" or "board-certified" only for a veterinarian currently certified by an AVMA-recognized veterinary specialty organization, for that specialty; never "board eligible" | "Our dental specialist Dr. Ana" with no diplomate status in `facts.md` | "Dr. <name>, Diplomate of the American Veterinary Dental College" when `facts.md` shows it |
+| VET-SPECIALIST | flag | "Specialist" or "board-certified" only for a veterinarian currently board-certified, for that specialty, by an AVMA American Board of Veterinary Specialties-recognized specialty organization (or another specialty organization with comparable certification requirements); never "board eligible" or "board qualified" | "Our dental specialist Dr. Ana" with no diplomate status in `facts.md` | "Dr. <name>, Diplomate of the American Veterinary Dental College" when `facts.md` shows it |
 
-Source: AVMA guidelines on the identification of board-certified
-veterinarians and the AVMA Principles of Veterinary Medical Ethics (claiming
-a certification not awarded and maintained is unethical); several state
-boards say the same in their rules (not verified one by one). A
-general-practice vet with a special interest says "special interest in
-dentistry", not "dental specialist".
+Source: AVMA Principles of Veterinary Medical Ethics, section "Titles"
+(claiming a certification not awarded and maintained is unethical; "board
+eligible" and "board qualified" are misleading) and the AVMA guidelines on
+the identification of board-certified veterinarians (say "Board Certified by
+the American College of ..." or "Diplomate, American College of ..."; no
+acronyms such as DACVS in material for the general public). Several state
+boards say the same in their rules (not verified one by one). A vet who
+focuses on one area may say "practice limited to dentistry" (AVMA wording)
+or "special interest in dentistry", never "dental specialist" or
+"specializing in".
 
 ## Superlatives
 
@@ -164,9 +180,14 @@ an award with its name and year.
 
 ## Testimonials and reviews
 
-Common rules apply (FTC Consumer Reviews Rule, 16 CFR 465; Endorsement
-Guides, 16 CFR 255): no invented reviews, no reward for a review, staff and
-family reviews disclosed. For a clinic also: a client's story or a review
+Common rules apply (`compliance-common.md`; FTC Rule on the Use of Consumer
+Reviews and Testimonials, 16 CFR 465; Endorsement Guides, 16 CFR 255): no
+fake reviews or testimonials (465.2), no reward conditioned on a positive or
+negative review (465.4; Google, Yelp and Meta ban any reward, so the bundle
+offers none), reviews and testimonials by staff and managers disclose the
+relationship (465.5, 255.5). The AVMA ethics principles add that testimonials
+are advertising: use them sparingly and only with claims that can be
+verified. For a clinic also: a client's story or a review
 quoted in a post needs a `consent.md` entry; a reply to a review never
 confirms what was done, what the record says or what it cost.
 
