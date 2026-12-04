@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/veterinary-social-media-skills-hero.jpg" alt="Veterinary social media skills for vet clinics: the Pet Risk Radar turns FDA pet food recalls and National Weather Service heat and cold alerts into checked posts and checklist cards, saved as a Publora draft" width="900" />
+</p>
+
 # Veterinary Social Media Skills for Claude and Codex
 
 <p align="center">
@@ -48,6 +52,14 @@ This bundle writes your clinic's own organic posts: recall alerts, heat and cold
   photo: the reply invites the owner to book an exam or call their vet.
 - "Plan February" -> Pet Dental Health Month, a dental checklist card,
   patient stories with consent, recall and weather slots.
+
+### What the picture looks like
+
+<p align="center">
+  <img src="assets/examples/heat-walk-checklist.jpg" alt="Veterinary heat advisory checklist card for vet clinic social media: Heat Advisory: walking your dog today; walk early or late; back of your hand on the pavement: too hot for you, too hot for paws; never leave a pet in a parked car; shade and fresh water all day; Example Animal Clinic" width="420" />
+</p>
+
+A checklist card the Pet Risk Radar made from a National Weather Service Heat Advisory for the fictional clinic in the tests. It gives general pet safety steps and no diagnosis or dose, because a post is not a visit. The card is typeset, not drawn by a model.
 
 ## The 3 skills
 
