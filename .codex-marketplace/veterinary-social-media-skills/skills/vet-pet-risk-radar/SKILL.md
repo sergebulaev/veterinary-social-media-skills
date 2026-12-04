@@ -119,8 +119,11 @@ this month" and stop. A quiet day is a result, not a reason to invent one.
    (both scripts are in this bundle's root, two folders above this SKILL.md
    (`${CLAUDE_PLUGIN_ROOT}/scripts/` in a plugin install); run them by that
    absolute path from the working folder). Expect VET-ADVICE-LINE to be
-   appended on health posts: that is the normal PASS path. By hand, end every
-   radar post with these lines, in this order:
+   appended on health posts: that is the normal PASS path. Show the result
+   every time, PASS included, as a line `Compliance check: PASS | REVIEW |
+   FAIL` (and `Recall check: ...` for a recall), also when the owner asks
+   to skip the checks. By hand, end every radar post with these lines, in
+   this order:
 
    ```
    <Source line: "FDA notice: https://www.fda.gov/<path>" (https, even when the RSS link is http) | "Source: National Weather Service, https://www.weather.gov" | "Parasite maps by county, from the Companion Animal Parasite Council: https://capcvet.org/maps/">

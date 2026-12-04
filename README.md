@@ -120,6 +120,16 @@ codex plugin add veterinary-social-media-skills@veterinary-social-media-skills
 npx skills add sergebulaev/veterinary-social-media-skills
 ```
 
+## Where it runs
+
+| Where | Status | Notes |
+|---|---|---|
+| Claude Code | verified | `claude plugin validate` passes; the behaviour evals run here (Claude Code 2.1, a fake Publora, 7 cases × 2 runs on 2026-12-04: 13 of 14; the Pet Risk Radar then got the rule to show its check line every time, and the failed case passed 3 of 3) |
+| Any agent through `npx skills add` (Codex, Cursor, OpenClaw and others) | not yet checked | installs as one skill that routes to the three; behaviour tested only in Claude Code |
+| Claude Desktop and claude.ai | limited | the same plugin, not yet tested end to end. Reading the FDA recall feed and National Weather Service alerts needs network access from the session; if it is blocked, paste the notice or the alert and the skill works from it |
+| Codex CLI as a plugin | not yet checked | behaviour tested only in Claude Code |
+| Autopilot on GitHub Actions | limited | tested offline with saved feed data and a dry run; your copy's first run is the live test (run it once with `dry_run: true`) |
+
 ## What it needs
 
 | You have | What works |
