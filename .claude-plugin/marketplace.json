@@ -12,7 +12,7 @@
       "name": "veterinary-social-media-skills",
       "source": "./",
       "description": "3 skills for veterinarians and veterinary clinics in Claude and Codex: a monthly social media content calendar, a post writer with a consent, no-diagnosis, no-dosing and no-cure-claim check, and the Pet Risk Radar that turns an FDA pet food or animal drug recall, an NWS heat or cold alert for your area and the month's parasite risk into same-day posts with a checklist card. Business memory, drafts in Publora, an autopilot that drafts while you see patients.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": {
         "name": "Serge Bulaev",
         "url": "https://github.com/sergebulaev"
