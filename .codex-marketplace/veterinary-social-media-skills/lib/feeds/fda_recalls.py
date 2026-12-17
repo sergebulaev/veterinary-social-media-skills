@@ -15,7 +15,9 @@ from . import rss  # lib/feeds/rss.py (general core)
 URL = "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/recalls/rss.xml"
 FIXTURE = "fda-recalls.xml"
 SOURCE = "U.S. Food and Drug Administration, Recalls, Market Withdrawals and Safety Alerts"
-PET = r"\b(pet|pets|dog|dogs|cat|cats|canine|feline|kibble|puppy|kitten|animal (food|feed|drug)|treats? for (dogs|cats)|veterinary|horses?|equine|rabbits?|hay cubes?|livestock|(horse|cattle|livestock|poultry) feed)\b"
+# Rabbit and horse count only next to feed words or "for/in": a brand such as
+# "Rabbit Creek" (a cookie mix recalled 2026-12-07) is not an animal product.
+PET = r"\b(pet|pets|dog|dogs|cat|cats|canine|feline|kibble|puppy|kitten|animal (food|feed|drug)|treats? for (dogs|cats)|veterinary|equine|hay cubes?|livestock|(horse|rabbit|cattle|livestock|poultry) (feed|food|pellets|treats?)|(for|in) (use in )?(horses|rabbits))\b"
 EXCLUDE_PET = r"\b(hot ?dogs?|corn ?dogs?|dog ?fish|catfish|cat(?:alog|egory))\b"
 DENTAL = r"\b(dental|tooth|teeth|denture|orthodontic|mouthwash|toothpaste|fluoride)\b"
 

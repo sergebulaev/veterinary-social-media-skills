@@ -141,6 +141,15 @@ class Recall(unittest.TestCase):
         hits = fda_recalls.filter_items(today, fda_recalls.PET, fda_recalls.EXCLUDE_PET)
         self.assertEqual([("Hay Cubes" in i["title"]) for i in hits], [True])
 
+    def test_brand_named_rabbit_is_not_a_pet_item(self):
+        # FDA, 2026-12-07: a cookie mix brand, not an animal product.
+        cookie = {"title": "Sunflower Food Company Recalls Rabbit Creek Premium Butterscotch Cookie Mix due to Undeclared Peanut",
+                  "summary": "The product contains undeclared peanut.", "link": "https://www.fda.gov/x", "date": "2026-12-07"}
+        feed = {"title": "Acme Recalls Rabbit Pellets Due to Salmonella", "summary": "", "link": "https://www.fda.gov/y",
+                "date": "2026-12-07"}
+        hits = fda_recalls.filter_items([cookie, feed], fda_recalls.PET, fda_recalls.EXCLUDE_PET)
+        self.assertEqual([i["link"] for i in hits], ["https://www.fda.gov/y"])
+
     def test_recall_post_without_link_blocked(self):
         rep = compliance.autofix("Elite Treats LLC is recalling a single lot of Chicken Chips for Dogs.",
                                  profile=PROFILE)

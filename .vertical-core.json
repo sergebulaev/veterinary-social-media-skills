@@ -1,5 +1,5 @@
 {
- "core_commit": "24d8102",
+ "core_commit": "46b5251",
  "vertical": "veterinary",
  "note": "Shared and generated files, maintained upstream by the maintainer, with their hashes. To change one, open an issue or a pull request here (CONTRIBUTING.md).",
  "files": {
@@ -34,7 +34,7 @@
   "lib/cards.py": "5927d213242f9663f72f068cf1eab8644f9f7aa28f0c111a7dc9a6f81361929c",
   "lib/compliance.py": "eda6fa219cf41bddaca6716a5f22d3c14c1738ac6cfb32d61d7b39ca77e9912e",
   "lib/feeds/__init__.py": "bb8535126c8b5740c78d403046abaf833589d2e3d56296e4a22f6a930a001363",
-  "lib/feeds/fda_recalls.py": "b8566024783ce00fe386ad87df4d2ebf43e41f3048dcdb54c77e553a26fada34",
+  "lib/feeds/fda_recalls.py": "d31c33bf195eaf5a26be921ae4737c84adf80f81b13af04007f509ea80f123c0",
   "lib/feeds/holidays.py": "d00334186111d1ae47e06a1076275e683baf6ba112b265e070df1fd99d7a89a1",
   "lib/feeds/nws_alerts.py": "8c951e280711a68cb35b7a991266b0775dd13e8c3c7df80ce5b2e8c0aad43f37",
   "lib/feeds/rss.py": "fee20190f061d47caa597f48913d40ce18a8de6e66f46c8cf43020797fabbfac",
