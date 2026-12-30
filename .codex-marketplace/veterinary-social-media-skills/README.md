@@ -173,22 +173,22 @@ profile (city, ZIPs, state, the advice line for health posts, NWS zone, parasite
 ideas, lessons, and `consent.md`, the owner consent ledger for patient photos and stories. Plain markdown. Keep it private.
 
 <!-- post-ideas:start (maintained upstream, regenerated from the bundle data) -->
-## Post ideas for December 2026
+## Post ideas for January 2027
 
 10 of this month's veterinary social media post ideas. Each is a starting line: the skill fills it with the month's data, writes it in your voice and checks it before it becomes a draft.
 
-**Dates and data in December:** Holiday foods (chocolate, xylitol, grapes and raisins), tinsel and cats, holiday hours.
+**Dates and data in January:** New year prevention schedule; cold snaps and antifreeze (north); "new pet from the holidays" first visit.
 
-- "Heartworm test once a year, even on prevention: here's why." (CAPC)
-- Food puzzles for indoor cats: three ideas from our team.
-- Your puppy's first visit: what we check and what to bring.
-- Senior cats and the litter box: lower sides help.
-- Grapes and raisins: keep them out of reach. (ASPCA APCC)
-- December: Pets as holiday gifts: questions to ask before giving an animal as a present.
-- December: Mistletoe, holly and poinsettias in holiday decorations: what to keep out of reach. (ASPCA APCC)
-- December: New Year's Eve fireworks: a quiet room, ID tags on and the curtains closed.
-- December: Holiday hours for both long weekends, posted once, with the after-hours line (emergency_line).
-- December: Year in review: the client questions we heard most this year, answered in general terms.
+- "How to read a lot code and a best-by date on a pet food bag." (no numbers)
+- Heat advisory: "Never leave a pet in a parked car, not even for a quick errand." (NWS alert)
+- Leptospirosis and puddles: what it is and why some dogs are vaccinated against it.
+- Your pet's prevention calendar: a reminder card for the fridge.
+- When to talk to us about spay and neuter for your pet.
+- Senior pets: why we suggest checkups more often as pets age.
+- January: "New year, new prevention calendar": book every pet's checkup and prevention refills now.
+- January: National Train Your Dog Month (APDT): one short training tip from our team each week.
+- January: Walk Your Pet Month: shorter walks for short coats and seniors on cold days. (AVMA cold weather page)
+- January: Martin Luther King Jr. Day hours and where to go after hours (emergency_line).
 
 All 100+ ideas: `references/post-ideas.md`. Dates for the year: `references/calendar.md`.
 <!-- post-ideas:end -->
