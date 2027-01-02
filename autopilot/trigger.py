@@ -146,7 +146,7 @@ def weather_events(raw: bytes, zones: list[str], today: dt.date) -> list[dict]:
         if not kind:
             continue
         hit = [z for z in zones if z in a["zones"]]
-        if not hit or not a["onset"]:
+        if not hit or not a["onset"] or a["message_type"] == "Cancel":
             continue
         onset_day = dt.date.fromisoformat(a["onset"][:10])
         ends = a["ends"] or a["onset"]

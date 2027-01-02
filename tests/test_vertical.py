@@ -9,6 +9,7 @@ FDA notice does not name is caught.
 from __future__ import annotations
 
 import importlib.util
+import datetime as dt
 import json
 import sys
 import unittest
@@ -196,6 +197,13 @@ class Trigger(unittest.TestCase):
         evs = self.run_on(self.cfg["test_today"])
         self.assertEqual([e["id"] for e in evs], ["heat-PRZ001-2026-11-14"])
         self.assertEqual(self.run_on("2026-11-15"), [])
+
+    def test_cancelled_heat_advisory_no_event(self):
+        raw = json.loads((FEEDS / "nws-alerts-heat.json").read_text())
+        for f in raw["features"]:
+            f["properties"]["messageType"] = "Cancel"
+        day = dt.date(2026, 11, 14)
+        self.assertEqual(self.trig.weather_events(json.dumps(raw).encode(), ["PRZ001"], day), [])
 
     def test_zone_elsewhere_no_event(self):
         cfg = {**self.cfg, "profile": {**self.cfg["profile"], "nws_zones": "TXZ103"}}

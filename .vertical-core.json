@@ -1,12 +1,12 @@
 {
- "core_commit": "467715c",
+ "core_commit": "4aef1f3",
  "vertical": "veterinary",
  "note": "Shared and generated files, maintained upstream by the maintainer, with their hashes. To change one, open an issue or a pull request here (CONTRIBUTING.md).",
  "files": {
   ".agents/plugins/marketplace.json": "d9da2492811da4db90918ef1419ba5df99e610297b3856e08f30fad04c27c42b",
-  ".claude-plugin/marketplace.json": "75a939582776d7caed01418cf12d0845df9aca9f4e7219f044e10d45ce6ee58b",
-  ".claude-plugin/plugin.json": "0d0cf351ecc05283c0c10a33be3f24661d1b351bbdee9566fd5ef6708e65267b",
-  ".codex-plugin/plugin.json": "c2312dbbe4232709f0151babdb55dced0dbfb6ccbc94a426372bc6ed0acbda89",
+  ".claude-plugin/marketplace.json": "c70392aa8383e607fbe3f0ffe28ec9afc4dfcb94dacb4f5c7bb73897e4aeb0f8",
+  ".claude-plugin/plugin.json": "ba29e733be46f3307a6266ad93f0ca643b3f382720ab7c91626f347bc7c23aba",
+  ".codex-plugin/plugin.json": "1ea7a8c9f37d10fbe5fb953e3c20d98e9d57931b9607ddfdec66f1243412c54a",
   ".codexignore": "ceee04d122e062f1d83815397faedccbda792c44cf2ae84eb60092edbcc7fa2a",
   ".env.example": "7f5cf3f6a2c618f947aaa415b97896b11f7d76f98b57ef391288c6c2d6fb21a1",
   ".github/ISSUE_TEMPLATE/config.yml": "13064e7bea658e01e718b414fbb7b3b244f36411fe25ee2055c151f7b534547a",
@@ -36,14 +36,14 @@
   "lib/feeds/__init__.py": "bb8535126c8b5740c78d403046abaf833589d2e3d56296e4a22f6a930a001363",
   "lib/feeds/fda_recalls.py": "d31c33bf195eaf5a26be921ae4737c84adf80f81b13af04007f509ea80f123c0",
   "lib/feeds/holidays.py": "d00334186111d1ae47e06a1076275e683baf6ba112b265e070df1fd99d7a89a1",
-  "lib/feeds/nws_alerts.py": "8c951e280711a68cb35b7a991266b0775dd13e8c3c7df80ce5b2e8c0aad43f37",
+  "lib/feeds/nws_alerts.py": "701658299ccfb8407941acadf75b4aece9af1e975b4d6ae7f52a6f2424e1c1f2",
   "lib/feeds/rss.py": "fee20190f061d47caa597f48913d40ce18a8de6e66f46c8cf43020797fabbfac",
-  "lib/memory.py": "3d0b96a0451fdf1dc75264f71f251c7bdc972436335bb3ea5fed330453ca1544",
+  "lib/memory.py": "fa9ca98b8d622d66388de1d84e2695766a76cfead3b772965c06cab3dcc7c62a",
   "lib/pixfaro.py": "0201faf09b988f160c4f7d7eaec64cba57162cef1e62add4036f5a17f633012c",
   "lib/platforms.py": "d8d78db29a82ca122a3f50e5212793af2cb988798494b920e1c5ecb47913f83a",
-  "lib/provenance.py": "8a49b93d47501520d407d9b4e0c2cb5b4488901a41a2ce4cd98d125e1cc98fb8",
+  "lib/provenance.py": "c99aaa1c72177c99923eddc4850fef5449a09d9b8c7b88eaeeee6e004a4ec360",
   "lib/publora.py": "e683e053221a4bd33b3c42c8b507362638320287cab0e97e7739ab0c7320b38b",
-  "lib/rules_common.json": "a3b4119a6ec6a64421b2f10179a3bf05e495257e7f6e42763fa3fa86b0e8622d",
+  "lib/rules_common.json": "198dfea41c98870cbd047858494a55f1df5e8bfa46ff32d921ac4fa1207a9550",
   "lib/style.py": "ad4e972617677fbb9f8b9bc580331f0473098054c584f4f635932797a8608d3b",
   "lib/utm.py": "42f35105a7744588ed27495169661fadba6d04be26eac3f47e9cbc68b91bfac3",
   "lib/vertical.json": "5a78215aee710259b58d9c25c8f4ed3825eecf93e35b94773f86503f3b20085a",
@@ -74,6 +74,6 @@
   "tests/fixtures/feeds/fda-recalls.xml": "e528c08e022aad4be3c2437e9e4087544addf7930af0d677a8c60e48c2d0c510",
   "tests/fixtures/feeds/holidays-2026-us.json": "c47d3041a8ab0f5dc116e73b53acd400a624b6d91622bc178a8826f42ec45b28",
   "tests/fixtures/feeds/nws-alerts-heat.json": "8065e10f9a3703dabe3b90af8a87b8574fac55375709f73ddb4be352d86b4256",
-  "tests/test_core.py": "8c20ab4f49d682d1fa9ced388e77cf1a19b5e1fa76b7c5f031db6eb911befb91"
+  "tests/test_core.py": "e8cb6b8950ed6cc219629a9a27f410d30387f140e96292f2e386732658dbca5f"
  }
 }
